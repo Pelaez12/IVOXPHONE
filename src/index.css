@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+    /* Apple Gallery Light Mode (Default — exact match to apple.com/la/iphone/) */
+    --bg-page: #ffffff;
+    --bg-band: #f5f5f7;
+    --bg-card: #f5f5f7;
+    --bg-card-elevated: #ffffff;
+    --bg-nav: rgba(255, 255, 255, 0.82);
+    --bg-pill: rgba(210, 210, 215, 0.64);
+    --bg-pill-hover: rgba(210, 210, 215, 0.9);
+    --ink-primary: #1d1d1f;
+    --ink-secondary: #6e6e73;
+    --ink-muted: #86868b;
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+    --accent-brand: #a855f7;
+    --accent-brand-hover: #9333ea;
+    --accent-apple-blue: #0071e3;
+    --accent-apple-blue-hover: #0077ed;
+    --accent-new: #bf4800;
+    --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  html.dark {
+    /* IVOX Official Dark Editorial Mode (bible_style.md tokens) */
+    --bg-page: #000000;
+    --bg-band: #0b0b0f;
+    --bg-card: #14141a;
+    --bg-card-elevated: #1c1c24;
+    --bg-nav: rgba(0, 0, 0, 0.8);
+    --bg-pill: rgba(255, 255, 255, 0.12);
+    --bg-pill-hover: rgba(255, 255, 255, 0.22);
+    --ink-primary: #ffffff;
+    --ink-secondary: #a1a1aa;
+    --ink-muted: #71717a;
+    --border-hairline: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --accent-new: #c084fc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    transition: background-color 420ms var(--ease-apple), color 420ms var(--ease-apple);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Hide scrollbars on Apple-style horizontal galleries while retaining touch & keyboard scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Apple scroll-reveal animations (GPU transform & opacity only) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 780ms var(--ease-apple), transform 780ms var(--ease-apple);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal & sheet entrance */
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-apple-modal {
+  animation: appleModalIn 420ms var(--ease-apple) forwards;
+}
+
+/* Subtle hero progress pill animation */
+@keyframes heroProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: heroProgressFill 6500ms linear forwards;
+}
+
+/* IVOX PHONE Cinematic Intro Splash (adapted 1:1 from FLEXQR SplashScreen choreography) */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.intro-black {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% - 40px);
+  height: 160px;
+  perspective: 800px;
+}
+
+.intro-stage > * {
+  grid-area: 1 / 1;
+}
+
+.intro-dots {
+  color: #a855f7;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.42));
+}
+
+.intro-logo {
+  transform-origin: top left;
+  perspective: 800px;
+}
+
+.intro-logo-face {
+  display: block;
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.22));
+}
+
+.intro-logo-svg {
+  display: block;
+  height: clamp(44px, 11vw, 64px);
+  width: auto;
+}
+
+.intro-question {
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 7.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+.intro-question > span {
+  display: block;
+  white-space: nowrap;
+  padding-inline: 0.2em;
+  letter-spacing: -0.025em;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.intro-skip:hover {
+  color: #ffffff;
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid #a855f7;
+  border-radius: 8px;
+}
