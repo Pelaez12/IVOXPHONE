@@ -22,17 +22,16 @@ import {
   DiscoverCard,
   IPHONE_MODELS,
   IphoneModel,
+  SeriesFilter,
 } from './data/catalog';
 
 export const App: React.FC = () => {
-  // Default to Apple's signature Gallery Light mode (exact apple.com/la/iphone/ look),
-  // with instant switch to IVOX Official Obsidian Dark (#000000) in the top bar.
   const [isDark, setIsDark] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
   const [conditionFilter, setConditionFilter] = useState<ConditionFilter>('Todos');
+  const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('Todas');
   const [highlightedModelId, setHighlightedModelId] = useState<string | null>(null);
 
-  // Active modals
   const [activeModelModal, setActiveModelModal] = useState<IphoneModel | null>(null);
   const [activeDiscoverModal, setActiveDiscoverModal] = useState<DiscoverCard | null>(null);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -57,22 +56,20 @@ export const App: React.FC = () => {
       return;
     }
     if (item.action === 'filter-openbox') {
+      setSeriesFilter('Todas');
       setConditionFilter('Open Box');
       document.getElementById('familia')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (item.targetModelId) {
+    if (item.targetSeries) {
       setConditionFilter('Todos');
-      setHighlightedModelId(item.targetModelId);
+      setSeriesFilter(item.targetSeries);
       document.getElementById('familia')?.scrollIntoView({ behavior: 'smooth' });
-      window.setTimeout(() => {
-        document.getElementById(`model-${item.targetModelId}`)?.scrollIntoView({
-          behavior: 'smooth',
-          inline: 'center',
-          block: 'nearest',
-        });
-      }, 280);
-      window.setTimeout(() => setHighlightedModelId(null), 3200);
+      const firstInSeries = IPHONE_MODELS.find((m) => m.series === item.targetSeries);
+      if (firstInSeries) {
+        setHighlightedModelId(firstInSeries.id);
+        window.setTimeout(() => setHighlightedModelId(null), 2600);
+      }
     }
   };
 
@@ -96,74 +93,62 @@ export const App: React.FC = () => {
           onOpenCompare={() => setCompareOpen(true)}
         />
 
-      <main>
-        <ChapterNav onSelectChapter={handleSelectChapter} />
+        <main>
+          <ChapterNav onSelectChapter={handleSelectChapter} />
 
-        <HeroCarousel
-          onOpenQuote={handleOpenQuote}
-          onInspectModel={handleInspectModelById}
-        />
+          <HeroCarousel onInspectModel={handleInspectModelById} />
 
-        <FamilyLineup
-          conditionFilter={conditionFilter}
-          onFilterChange={setConditionFilter}
-          highlightedModelId={highlightedModelId}
-          onInspectModel={setActiveModelModal}
+          <FamilyLineup
+            conditionFilter={conditionFilter}
+            seriesFilter={seriesFilter}
+            onFilterChange={setConditionFilter}
+            onSeriesChange={setSeriesFilter}
+            highlightedModelId={highlightedModelId}
+            onInspectModel={setActiveModelModal}
+            onOpenCompare={() => setCompareOpen(true)}
+          />
+
+          <DiscoverIvox onSelectCard={setActiveDiscoverModal} />
+
+          <EssentialsBento onOpenQuote={handleOpenQuote} />
+
+          <SafePurchaseAccordion />
+
+          <StoreLocationSection onOpenQuote={handleOpenQuote} />
+        </main>
+
+        <Footer
+          onSelectModel={setActiveModelModal}
           onOpenCompare={() => setCompareOpen(true)}
-          onOpenQuote={handleOpenQuote}
-        />
-
-        <DiscoverIvox onSelectCard={setActiveDiscoverModal} />
-
-        <EssentialsBento onOpenQuote={handleOpenQuote} />
-
-        <SafePurchaseAccordion />
-
-        <StoreLocationSection onOpenQuote={handleOpenQuote} />
-      </main>
-
-      <Footer
-        onSelectModel={setActiveModelModal}
-        onOpenCompare={() => setCompareOpen(true)}
-        onOpenQuote={() => handleOpenQuote()}
-        onReplayIntro={() => {
-          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-          setReplayKey((k) => k + 1);
-        }}
-      />
-
-      {activeModelModal && (
-        <ModelSpecModal
-          model={activeModelModal}
-          onClose={() => setActiveModelModal(null)}
-          onQuote={(ctx) => {
-            setActiveModelModal(null);
-            handleOpenQuote(ctx);
+          onOpenQuote={() => handleOpenQuote()}
+          onReplayIntro={() => {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            setReplayKey((k) => k + 1);
           }}
         />
-      )}
 
-      {activeDiscoverModal && (
-        <DiscoverDetailModal
-          card={activeDiscoverModal}
-          onClose={() => setActiveDiscoverModal(null)}
-          onQuote={() => handleOpenQuote()}
-        />
-      )}
+        {activeModelModal && (
+          <ModelSpecModal
+            model={activeModelModal}
+            onClose={() => setActiveModelModal(null)}
+          />
+        )}
 
-      {compareOpen && (
-        <CompareModal
-          onClose={() => setCompareOpen(false)}
-          onQuote={(ctx) => handleOpenQuote(ctx)}
-        />
-      )}
+        {activeDiscoverModal && (
+          <DiscoverDetailModal
+            card={activeDiscoverModal}
+            onClose={() => setActiveDiscoverModal(null)}
+          />
+        )}
 
-      {quoteContext && (
-        <QuoteModal
-          initialContext={quoteContext}
-          onClose={() => setQuoteContext(null)}
-        />
-      )}
+        {compareOpen && <CompareModal onClose={() => setCompareOpen(false)} />}
+
+        {quoteContext && (
+          <QuoteModal
+            initialContext={quoteContext}
+            onClose={() => setQuoteContext(null)}
+          />
+        )}
       </div>
     </>
   );

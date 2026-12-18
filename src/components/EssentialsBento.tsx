@@ -1,13 +1,16 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
+import { buildWhatsappUrl } from '../data/brandConfig';
 import { useReveal } from '../hooks/useReveal';
 
 interface EssentialsBentoProps {
-  onOpenQuote: (context: { model?: string; condition?: string }) => void;
+  onOpenQuote?: (context: { model?: string; condition?: string }) => void;
 }
 
-export const EssentialsBento: React.FC<EssentialsBentoProps> = ({ onOpenQuote }) => {
+export const EssentialsBento: React.FC<EssentialsBentoProps> = () => {
   const { ref, visible } = useReveal<HTMLElement>(0.08);
+  const giftUrl = buildWhatsappUrl({ model: 'Pack de Regalo IVOX con compra de iPhone' });
+  const accessoriesUrl = buildWhatsappUrl({ model: 'AirPods y accesorios Apple' });
 
   return (
     <section id="accesorios" ref={ref} className="w-full py-24 sm:py-28">
@@ -38,11 +41,10 @@ export const EssentialsBento: React.FC<EssentialsBentoProps> = ({ onOpenQuote })
               <p className="mx-auto mt-3 max-w-[400px] text-[15.5px] leading-[1.5] text-[#6E6E73]">
                 Llévate tu equipo listo desde el minuto uno con cubo de carga, cable, mica de vidrio templado y case protector según promoción vigente.
               </p>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenQuote({ model: 'iPhone con Pack de Regalo IVOX', condition: 'Sellado / Open Box' })
-                }
+              <a
+                href={giftUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="group/link mt-4 inline-flex cursor-pointer items-center gap-0.5 text-[15px] font-medium text-[#0071E3] hover:underline"
               >
                 <span>Consultar promoción vigente</span>
@@ -50,7 +52,7 @@ export const EssentialsBento: React.FC<EssentialsBentoProps> = ({ onOpenQuote })
                   className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5"
                   strokeWidth={1.8}
                 />
-              </button>
+              </a>
             </div>
 
             <div className="relative mx-auto mt-4 w-full max-w-[540px] px-4 pb-6">
@@ -75,11 +77,10 @@ export const EssentialsBento: React.FC<EssentialsBentoProps> = ({ onOpenQuote })
               <p className="mx-auto mt-3 max-w-[400px] text-[15.5px] leading-[1.5] text-[#6E6E73]">
                 Completa tu ecosistema con AirPods, cargadores MagSafe y accesorios seleccionados disponibles para entrega inmediata en Jesús María.
               </p>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenQuote({ model: 'AirPods y Accesorios Apple', condition: 'Sellado' })
-                }
+              <a
+                href={accessoriesUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="group/link mt-4 inline-flex cursor-pointer items-center gap-0.5 text-[15px] font-medium text-[#0071E3] hover:underline"
               >
                 <span>Consultar stock de accesorios</span>
@@ -87,7 +88,7 @@ export const EssentialsBento: React.FC<EssentialsBentoProps> = ({ onOpenQuote })
                   className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5"
                   strokeWidth={1.8}
                 />
-              </button>
+              </a>
             </div>
 
             <div className="relative mx-auto mt-4 w-full max-w-[540px] px-4 pb-6">

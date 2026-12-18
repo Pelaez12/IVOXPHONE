@@ -11,6 +11,7 @@ import {
 import {
   BRAND_CONFIG,
   buildWhatsappQuoteMessage,
+  buildWhatsappUrl,
 } from '../data/brandConfig';
 import { DiscoverCard, IPHONE_MODELS, IphoneModel } from '../data/catalog';
 
@@ -71,37 +72,39 @@ const ModalShell: React.FC<ModalShellProps> = ({
   );
 };
 
-/* ---------------- 1. MODEL SPECIFICATION & VERIFICATION MODAL ---------------- */
+/* ---------------- 1. MODEL SPECIFICATION & LIVE PRICE MODAL ---------------- */
 
 interface ModelSpecModalProps {
   model: IphoneModel;
   onClose: () => void;
-  onQuote: (context: {
-    model: string;
-    condition: string;
-    storage: string;
-    finish: string;
-  }) => void;
 }
 
-export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
-  model,
-  onClose,
-  onQuote,
-}) => {
+export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }) => {
   const [selectedFinish, setSelectedFinish] = useState(model.finishes[0]);
-  const [selectedStorage, setSelectedStorage] = useState(model.storages[0]);
-  const [selectedCondition, setSelectedCondition] = useState<'Sellado' | 'Open Box'>(
-    model.conditions[0]
-  );
+  const [selectedVariantId, setSelectedVariantId] = useState(model.variants[0].id);
+
+  const activeVariant =
+    model.variants.find((v) => v.id === selectedVariantId) ?? model.variants[0];
+
+  const quoteHref = buildWhatsappUrl({
+    model: model.name,
+    condition:
+      activeVariant.condition === 'Sellado'
+        ? 'Nuevo Sellado'
+        : activeVariant.condition,
+    storage: activeVariant.storage,
+    sim: activeVariant.sim,
+    finish: selectedFinish.name,
+    price: activeVariant.price,
+  });
 
   return (
-    <ModalShell onClose={onClose} maxWidthClass="max-w-[780px]">
+    <ModalShell onClose={onClose} maxWidthClass="max-w-[820px]">
       <div className="grid grid-cols-1 gap-7 md:grid-cols-12">
         <div className="md:col-span-5">
           <div
-            className="relative aspect-[3/4] overflow-hidden rounded-[22px]"
-            style={{ background: model.cardBackdrop }}
+            className="relative aspect-[3/4] overflow-hidden rounded-[22px] ring-1 ring-black/8 dark:ring-white/10"
+            style={{ backgroundColor: selectedFinish.isDarkCard ? '#000000' : '#FFFFFF' }}
           >
             {model.finishes.map((f) => (
               <img
@@ -125,10 +128,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
                 }`}
                 style={{ backgroundColor: 'var(--bg-band)', color: 'var(--ink-primary)' }}
               >
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: f.hex }}
-                />
+                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: f.hex }} />
                 {f.name}
               </button>
             ))}
@@ -138,7 +138,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
         <div className="md:col-span-7">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A855F7]/12 px-3 py-1 text-[11px] font-semibold text-[#A855F7]">
             <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
-            Lista Blanca OSIPTEL Verificada
+            {model.series} · Lista Blanca OSIPTEL
           </span>
           <h3 className="mt-2.5 font-display text-[30px] font-bold leading-tight tracking-[-0.03em]">
             {model.name}
@@ -147,52 +147,44 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
             {model.tagline}
           </p>
 
-          {/* Selectors */}
-          <div className="mt-5 flex flex-wrap gap-5">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--ink-muted)' }}>
-                Condición
-              </p>
-              <div className="mt-1.5 flex gap-2">
-                {model.conditions.map((cond) => (
+          {/* Exact Catalog Price Table (select any variant) */}
+          <div className="mt-5">
+            <p
+              className="text-[11px] font-semibold uppercase tracking-[0.12em]"
+              style={{ color: 'var(--ink-muted)' }}
+            >
+              Elige versión y precio en catálogo
+            </p>
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {model.variants.map((v) => {
+                const active = v.id === activeVariant.id;
+                return (
                   <button
-                    key={cond}
+                    key={v.id}
                     type="button"
-                    onClick={() => setSelectedCondition(cond)}
-                    className="cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold transition-all"
+                    onClick={() => setSelectedVariantId(v.id)}
+                    className={`flex cursor-pointer items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition-all ${
+                      active ? 'ring-2 ring-[#A855F7]' : 'ring-1 ring-black/8 dark:ring-white/10'
+                    }`}
                     style={{
-                      backgroundColor:
-                        selectedCondition === cond ? '#A855F7' : 'var(--bg-band)',
-                      color: selectedCondition === cond ? '#FFFFFF' : 'var(--ink-primary)',
+                      backgroundColor: active ? 'var(--bg-card)' : 'var(--bg-band)',
                     }}
                   >
-                    {cond}
+                    <div className="leading-tight">
+                      <p className="text-[12.5px] font-semibold">
+                        {v.storage !== 'Por confirmar' ? v.storage : 'Consultar versión'}
+                        {v.sim !== 'Por confirmar' && v.sim !== 'No especificado' ? ` · ${v.sim}` : ''}
+                      </p>
+                      <p className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        {v.condition === 'Sellado' ? 'Nuevo Sellado' : v.condition}
+                      </p>
+                    </div>
+                    <span className="font-display text-[15px] font-bold text-[#A855F7]">
+                      {v.price}
+                    </span>
                   </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--ink-muted)' }}>
-                Almacenamiento
-              </p>
-              <div className="mt-1.5 flex gap-1.5">
-                {model.storages.map((cap) => (
-                  <button
-                    key={cap}
-                    type="button"
-                    onClick={() => setSelectedStorage(cap)}
-                    className="cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold transition-all"
-                    style={{
-                      backgroundColor:
-                        selectedStorage === cap ? 'var(--ink-primary)' : 'var(--bg-band)',
-                      color: selectedStorage === cap ? 'var(--bg-page)' : 'var(--ink-primary)',
-                    }}
-                  >
-                    {cap}
-                  </button>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </div>
 
@@ -222,10 +214,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
           </dl>
 
           {/* Included Gifts */}
-          <div
-            className="mt-5 rounded-2xl p-3.5"
-            style={{ backgroundColor: 'var(--bg-band)' }}
-          >
+          <div className="mt-5 rounded-2xl p-3.5" style={{ backgroundColor: 'var(--bg-band)' }}>
             <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#A855F7]">
               <Gift className="h-3.5 w-3.5" strokeWidth={2} />
               Incluye accesorios de regalo IVOX
@@ -246,31 +235,26 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
             </div>
           </div>
 
-          {/* Price + CTA */}
+          {/* Price + Direct WhatsApp CTA */}
           <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-display text-[22px] font-bold">{model.priceLabel}</p>
+              <p className="font-display text-[24px] font-bold">{activeVariant.price}</p>
               <p className="text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
-                {model.priceNote}
+                WhatsApp directo: {BRAND_CONFIG.productionFields.whatsappDisplay}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                onQuote({
-                  model: model.name,
-                  condition: selectedCondition,
-                  storage: selectedStorage,
-                  finish: selectedFinish.name,
-                })
-              }
+            <a
+              href={quoteHref}
+              target="_blank"
+              rel="noreferrer"
               className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#9333EA]"
             >
-              <span>Cotizar este equipo</span>
+              <MessageCircle className="h-4 w-4" strokeWidth={2} />
+              <span>Cotizar aquí</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -283,14 +267,13 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({
 interface DiscoverDetailModalProps {
   card: DiscoverCard;
   onClose: () => void;
-  onQuote: () => void;
 }
 
-export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({
-  card,
-  onClose,
-  onQuote,
-}) => {
+export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({ card, onClose }) => {
+  const quoteHref = buildWhatsappUrl({
+    model: `consulta sobre ${card.category}`,
+  });
+
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[660px]">
       <span className="text-[12px] font-semibold tracking-[0.14em] text-[#A855F7] uppercase">
@@ -328,17 +311,16 @@ export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({
       )}
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onQuote();
-          }}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#0077ED]"
+        <a
+          href={quoteHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#9333EA]"
         >
+          <MessageCircle className="h-4 w-4" strokeWidth={2} />
           <span>Consultar por WhatsApp</span>
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
-        </button>
+        </a>
         <button
           type="button"
           onClick={onClose}
@@ -356,14 +338,13 @@ export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({
 
 interface CompareModalProps {
   onClose: () => void;
-  onQuote: (context: { model: string; condition: string }) => void;
 }
 
-export const CompareModal: React.FC<CompareModalProps> = ({ onClose, onQuote }) => {
+export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
   const [selectedIds, setSelectedIds] = useState<[string, string, string]>([
-    IPHONE_MODELS[0].id,
-    IPHONE_MODELS[1].id,
-    IPHONE_MODELS[3].id,
+    IPHONE_MODELS[0].id, // 18 Pro Max
+    IPHONE_MODELS[2].id, // 17 Pro Max
+    IPHONE_MODELS[5].id, // 14 Pro Max
   ]);
 
   const selectedModels = selectedIds.map(
@@ -381,92 +362,119 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose, onQuote }) 
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[960px]">
       <span className="text-[11px] font-semibold tracking-[0.16em] text-[#A855F7] uppercase">
-        Comparador IVOX PHONE
+        Comparador IVOX PHONE · Series 13 a 18 Pro Max
       </span>
       <h3 className="mt-1.5 font-display text-[28px] font-bold tracking-[-0.03em] sm:text-[34px]">
         Compara los modelos de iPhone.
       </h3>
       <p className="mt-1 text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
-        Elige hasta 3 modelos para decidir exactamente cuál se ajusta a tu presupuesto y uso diario.
+        Elige hasta 3 modelos de nuestro catálogo real para decidir cuál se ajusta mejor a tu presupuesto.
       </p>
 
       <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
-        {selectedModels.map((m, slotIdx) => (
-          <div
-            key={`${slotIdx}-${m.id}`}
-            className="flex flex-col rounded-[22px] p-4"
-            style={{
-              backgroundColor: 'var(--bg-band)',
-              boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
-            }}
-          >
-            <select
-              aria-label={`Modelo columna ${slotIdx + 1}`}
-              value={m.id}
-              onChange={(e) => updateSlot(slotIdx as 0 | 1 | 2, e.target.value)}
-              className="w-full cursor-pointer rounded-xl px-3 py-2 text-[13.5px] font-semibold focus:outline-none"
-              style={{
-                backgroundColor: 'var(--bg-card-elevated)',
-                color: 'var(--ink-primary)',
-                boxShadow: 'inset 0 0 0 1px var(--border-strong)',
-              }}
-            >
-              {IPHONE_MODELS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.name}
-                </option>
-              ))}
-            </select>
+        {selectedModels.map((m, slotIdx) => {
+          const baseVariant = m.variants[0];
+          const href = buildWhatsappUrl({
+            model: m.name,
+            condition:
+              baseVariant.condition === 'Sellado'
+                ? 'Nuevo Sellado'
+                : baseVariant.condition,
+            storage: baseVariant.storage,
+            sim: baseVariant.sim,
+            price: baseVariant.price,
+          });
 
+          return (
             <div
-              className="mt-3.5 overflow-hidden rounded-[16px]"
-              style={{ background: m.cardBackdrop }}
-            >
-              <img
-                src={m.image}
-                alt={m.name}
-                className="aspect-[4/4.3] w-full object-cover"
-              />
-            </div>
-
-            <div className="mt-4 text-center">
-              <p className="font-display text-[18px] font-bold">{m.priceLabel}</p>
-              <p className="text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
-                {m.conditions.join(' / ')}
-              </p>
-            </div>
-
-            <dl className="mt-4 flex-1 space-y-2.5 border-t pt-3.5 text-[12.5px]" style={{ borderColor: 'var(--border-hairline)' }}>
-              <div>
-                <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>Pantalla</dt>
-                <dd>{m.specs.display}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>Chip</dt>
-                <dd>{m.specs.chip}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>Cámaras</dt>
-                <dd>{m.specs.camera}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>Legalidad</dt>
-                <dd className="text-[#A855F7] font-medium">Lista Blanca OSIPTEL ✓</dd>
-              </div>
-            </dl>
-
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onQuote({ model: m.name, condition: m.conditions[0] });
+              key={`${slotIdx}-${m.id}`}
+              className="flex flex-col rounded-[22px] p-4"
+              style={{
+                backgroundColor: 'var(--bg-band)',
+                boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
               }}
-              className="mt-5 w-full cursor-pointer rounded-full bg-[#0071E3] py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#0077ED]"
             >
-              Cotizar {m.name.split(' · ')[0]}
-            </button>
-          </div>
-        ))}
+              <select
+                aria-label={`Modelo columna ${slotIdx + 1}`}
+                value={m.id}
+                onChange={(e) => updateSlot(slotIdx as 0 | 1 | 2, e.target.value)}
+                className="w-full cursor-pointer rounded-xl px-3 py-2 text-[13.5px] font-semibold focus:outline-none"
+                style={{
+                  backgroundColor: 'var(--bg-card-elevated)',
+                  color: 'var(--ink-primary)',
+                  boxShadow: 'inset 0 0 0 1px var(--border-strong)',
+                }}
+              >
+                {IPHONE_MODELS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.name}
+                  </option>
+                ))}
+              </select>
+
+              <div
+                className="mt-3.5 overflow-hidden rounded-[16px] ring-1 ring-black/6 dark:ring-white/10"
+                style={{ backgroundColor: m.isDarkCard ? '#000000' : '#FFFFFF' }}
+              >
+                <img
+                  src={m.image}
+                  alt={m.name}
+                  className="aspect-[3/3.4] w-full object-cover"
+                />
+              </div>
+
+              <div className="mt-4 text-center">
+                <p className="font-display text-[19px] font-bold">
+                  {m.pricePrefix ? `${m.pricePrefix} ` : ''}
+                  {m.priceLabel}
+                </p>
+                <p className="text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+                  {m.conditions.join(' / ')}
+                </p>
+              </div>
+
+              <dl
+                className="mt-4 flex-1 space-y-2.5 border-t pt-3.5 text-[12.5px]"
+                style={{ borderColor: 'var(--border-hairline)' }}
+              >
+                <div>
+                  <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    Pantalla
+                  </dt>
+                  <dd>{m.specs.display}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    Chip
+                  </dt>
+                  <dd>{m.specs.chip}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    Cámaras
+                  </dt>
+                  <dd>{m.specs.camera}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    Legalidad
+                  </dt>
+                  <dd className="font-medium text-[#A855F7]">Lista Blanca OSIPTEL ✓</dd>
+                </div>
+              </dl>
+
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#A855F7] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#9333EA]"
+              >
+                <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                <span>Cotizar aquí</span>
+              </a>
+            </div>
+          );
+        })}
       </div>
     </ModalShell>
   );
@@ -478,7 +486,9 @@ export interface QuoteContext {
   model?: string;
   condition?: string;
   storage?: string;
+  sim?: string;
   finish?: string;
+  price?: string;
 }
 
 interface QuoteModalProps {
@@ -487,17 +497,42 @@ interface QuoteModalProps {
 }
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose }) => {
-  const [model, setModel] = useState(initialContext.model || IPHONE_MODELS[0].name);
-  const [condition, setCondition] = useState(initialContext.condition || 'Sellado');
-  const [storage, setStorage] = useState(initialContext.storage || '256 GB');
-  const [finish, setFinish] = useState(initialContext.finish || 'A consultar en tienda');
+  const [selectedModelId, setSelectedModelId] = useState(
+    IPHONE_MODELS.find((m) => m.name === initialContext.model)?.id ?? IPHONE_MODELS[0].id
+  );
+  const modelObj =
+    IPHONE_MODELS.find((m) => m.id === selectedModelId) ?? IPHONE_MODELS[0];
+
+  const [selectedVariantId, setSelectedVariantId] = useState(modelObj.variants[0].id);
+  const variantObj =
+    modelObj.variants.find((v) => v.id === selectedVariantId) ?? modelObj.variants[0];
+
+  const [finish, setFinish] = useState(
+    initialContext.finish || modelObj.finishes[0]?.name || 'Por confirmar'
+  );
   const [copied, setCopied] = useState(false);
 
-  const message = buildWhatsappQuoteMessage({ model, condition, storage, finish });
+  const handleModelChange = (newId: string) => {
+    setSelectedModelId(newId);
+    const found = IPHONE_MODELS.find((m) => m.id === newId);
+    if (found) {
+      setSelectedVariantId(found.variants[0].id);
+      setFinish(found.finishes[0]?.name ?? 'Por confirmar');
+    }
+  };
 
-  const whatsappUrl = BRAND_CONFIG.productionFields.whatsappE164
-    ? `https://wa.me/${BRAND_CONFIG.productionFields.whatsappE164}?text=${encodeURIComponent(message)}`
-    : `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+  const quoteParams = {
+    model: modelObj.name,
+    condition:
+      variantObj.condition === 'Sellado' ? 'Nuevo Sellado' : variantObj.condition,
+    storage: variantObj.storage,
+    sim: variantObj.sim,
+    finish,
+    price: variantObj.price,
+  };
+
+  const message = buildWhatsappQuoteMessage(quoteParams);
+  const whatsappUrl = buildWhatsappUrl(quoteParams);
 
   const handleCopy = async () => {
     try {
@@ -513,23 +548,23 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
     <ModalShell onClose={onClose} maxWidthClass="max-w-[580px]">
       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A855F7]/12 px-3 py-1 text-[11px] font-semibold text-[#A855F7]">
         <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
-        Cotización directa · Sin pagos por adelantado
+        WhatsApp Oficial · {BRAND_CONFIG.productionFields.whatsappDisplay}
       </span>
       <h3 className="mt-2.5 font-display text-[26px] font-bold tracking-[-0.03em] sm:text-[30px]">
         Cotiza tu próximo iPhone.
       </h3>
       <p className="mt-1.5 text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
-        Personaliza tu consulta para confirmar stock del día y separar tu revisión presencial en Galería Center, Jesús María.
+        Envíanos tu consulta directa con modelo, versión y precio del catálogo para confirmar stock y recojo en Galería Center, Jesús María.
       </p>
 
       <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <label className="block">
+        <label className="block sm:col-span-2">
           <span className="text-[11.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
-            Modelo de interés
+            Modelo (Series 13 a 18 Pro Max)
           </span>
           <select
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
+            value={selectedModelId}
+            onChange={(e) => handleModelChange(e.target.value)}
             className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
             style={{
               backgroundColor: 'var(--bg-band)',
@@ -538,22 +573,21 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
             }}
           >
             {IPHONE_MODELS.map((m) => (
-              <option key={m.id} value={m.name}>
-                {m.name}
+              <option key={m.id} value={m.id}>
+                {m.name} — {m.pricePrefix ? `${m.pricePrefix} ` : ''}
+                {m.priceLabel}
               </option>
             ))}
-            <option value="AirPods y Accesorios Apple">AirPods y Accesorios Apple</option>
-            <option value="iPhone con Pack de Regalo IVOX">Asesoría por presupuesto</option>
           </select>
         </label>
 
         <label className="block">
           <span className="text-[11.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
-            Condición preferida
+            Versión y Precio
           </span>
           <select
-            value={condition}
-            onChange={(e) => setCondition(e.target.value)}
+            value={variantObj.id}
+            onChange={(e) => setSelectedVariantId(e.target.value)}
             className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
             style={{
               backgroundColor: 'var(--bg-band)',
@@ -561,30 +595,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
               boxShadow: 'inset 0 0 0 1px var(--border-strong)',
             }}
           >
-            <option value="Sellado">Sellado de fábrica</option>
-            <option value="Open Box">Open Box Verificado</option>
-            <option value="Sellado / Open Box">Cotizar ambos</option>
-          </select>
-        </label>
-
-        <label className="block">
-          <span className="text-[11.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
-            Capacidad
-          </span>
-          <select
-            value={storage}
-            onChange={(e) => setStorage(e.target.value)}
-            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
-            style={{
-              backgroundColor: 'var(--bg-band)',
-              color: 'var(--ink-primary)',
-              boxShadow: 'inset 0 0 0 1px var(--border-strong)',
-            }}
-          >
-            <option value="128 GB">128 GB</option>
-            <option value="256 GB">256 GB</option>
-            <option value="512 GB">512 GB</option>
-            <option value="1 TB">1 TB</option>
+            {modelObj.variants.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.label} — {v.price}
+              </option>
+            ))}
           </select>
         </label>
 
@@ -592,8 +607,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           <span className="text-[11.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
             Acabado / Color
           </span>
-          <input
-            type="text"
+          <select
             value={finish}
             onChange={(e) => setFinish(e.target.value)}
             className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
@@ -602,7 +616,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
               color: 'var(--ink-primary)',
               boxShadow: 'inset 0 0 0 1px var(--border-strong)',
             }}
-          />
+          >
+            {modelObj.finishes.map((f) => (
+              <option key={f.name} value={f.name}>
+                {f.name}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 
@@ -614,17 +634,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
         }}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--ink-muted)' }}>
-          Vista previa del mensaje
+        <p
+          className="text-[11px] font-semibold uppercase tracking-[0.12em]"
+          style={{ color: 'var(--ink-muted)' }}
+        >
+          Mensaje prellenado para {BRAND_CONFIG.productionFields.whatsappDisplay}
         </p>
         <p className="mt-1.5 text-[13.5px] leading-relaxed">{message}</p>
       </div>
-
-      {BRAND_CONFIG.productionFields.isWhatsappPlaceholder && (
-        <p className="mt-3 text-[11.5px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-          Nota de despliegue: el número oficial de ventas (<code className="font-semibold">{BRAND_CONFIG.productionFields.whatsappDisplay}</code>) se configura en <code className="font-semibold">src/data/brandConfig.ts</code> antes de publicar en producción.
-        </p>
-      )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a
@@ -634,7 +651,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A855F7] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#9333EA]"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
-          <span>Abrir en WhatsApp</span>
+          <span>Enviar por WhatsApp</span>
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
         </a>
         <button

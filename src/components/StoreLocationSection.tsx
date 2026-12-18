@@ -1,43 +1,60 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock, MapPin, Navigation, Store } from 'lucide-react';
-import { BRAND_CONFIG } from '../data/brandConfig';
+import { ArrowUpRight, CheckCircle2, Clock, MapPin, MessageCircle, Navigation, Store } from 'lucide-react';
+import { BRAND_CONFIG, buildWhatsappUrl } from '../data/brandConfig';
 import { useReveal } from '../hooks/useReveal';
 
 interface StoreLocationSectionProps {
   onOpenQuote: (context?: { model?: string; condition?: string }) => void;
 }
 
-const MAP_TABS = [
+type MapTab =
+  | { id: 'embed'; label: string; kind: 'iframe' }
+  | { id: 'facade' | 'route' | 'pin' | 'satellite'; label: string; kind: 'image'; image: string; alt: string };
+
+const MAP_TABS: MapTab[] = [
+  {
+    id: 'embed',
+    label: 'Mapa en vivo',
+    kind: 'iframe',
+  },
   {
     id: 'facade',
-    label: 'Fachada Galería Center',
-    image: '/images/store/fachada_galeria_center_hd.png',
+    label: 'Fachada',
+    kind: 'image',
+    image: '/images/store/fachada_galeria_center_real.jpg',
     alt: 'Fachada real de Galería Center en Jr. Mariscal Luzuriaga 355, Jesús María',
   },
   {
     id: 'route',
-    label: 'Ruta desde Metro Garzón',
+    label: 'Ruta Metro Garzón',
+    kind: 'image',
     image: '/images/maps/mapa_ruta_desde_metro_garzon.png',
     alt: 'Mapa de ruta peatonal desde Metro Garzón hasta Galería Center',
   },
   {
     id: 'pin',
-    label: 'Pin en Jesús María',
+    label: 'Pin',
+    kind: 'image',
     image: '/images/maps/mapa_pin_galeria_center.png',
     alt: 'Mapa con pin exacto de Galería Center en Jesús María',
   },
   {
     id: 'satellite',
-    label: 'Vista Satelital',
+    label: 'Satélite',
+    kind: 'image',
     image: '/images/maps/mapa_satelital_galeria_center.png',
     alt: 'Vista satelital de Galería Center y Metro de Garzón',
   },
 ];
 
-export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOpenQuote }) => {
+export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOpenQuote: _onOpenQuote }) => {
   const [activeTab, setActiveTab] = useState(0);
   const { ref, visible } = useReveal<HTMLElement>(0.08);
   const currentMap = MAP_TABS[activeTab];
+
+  const visitWhatsappUrl = buildWhatsappUrl({
+    model: 'visita a tienda en Galería Center',
+  });
 
   return (
     <section
@@ -106,13 +123,24 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                 })}
               </div>
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-black">
-                <img
-                  src={currentMap.image}
-                  alt={currentMap.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
-                />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-[#e5e7eb]">
+                {currentMap.kind === 'iframe' ? (
+                  <iframe
+                    src={BRAND_CONFIG.location.googleMapsEmbedUrl}
+                    title="Ubicación de IVOX PHONE en Jr. Mariscal Luzuriaga 355, Jesús María, Lima"
+                    className="h-full w-full border-0"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                ) : (
+                  <img
+                    src={currentMap.image}
+                    alt={currentMap.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                  />
+                )}
               </div>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
@@ -178,8 +206,19 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   }}
                 >
                   <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-primary)' }}>
+                    <MessageCircle className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
+                    <a
+                      href={visitWhatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold hover:text-[#A855F7] hover:underline"
+                    >
+                      WhatsApp: {BRAND_CONFIG.productionFields.whatsappDisplay}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
                     <Clock className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
-                    <span className="font-medium">{BRAND_CONFIG.productionFields.hours}</span>
+                    <span>{BRAND_CONFIG.productionFields.hours}</span>
                   </div>
                   <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
                     <MapPin className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
@@ -222,16 +261,17 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote()}
+                <a
+                  href={visitWhatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="group flex flex-1 cursor-pointer items-center justify-between rounded-full bg-[#A855F7] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#9333EA] active:scale-[0.98]"
                 >
-                  <span>Coordinar visita</span>
+                  <span>Coordinar por WhatsApp</span>
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
                   </span>
-                </button>
+                </a>
                 <a
                   href={BRAND_CONFIG.location.googleMapsUrl}
                   target="_blank"

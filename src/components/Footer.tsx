@@ -174,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-1 text-[12px] text-[#A1A1AA] sm:text-right">
               <p className="font-medium text-white/90">{BRAND_CONFIG.location.fullAddress}</p>
               <p>
-                {BRAND_CONFIG.social.tiktokHandle} · {BRAND_CONFIG.social.instagramHandle} · Perú
+                WhatsApp {BRAND_CONFIG.productionFields.whatsappDisplay} · {BRAND_CONFIG.social.tiktokHandle} · {BRAND_CONFIG.social.instagramHandle}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-white/45 sm:justify-end">
                 <span>

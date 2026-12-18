@@ -1,47 +1,60 @@
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
-import { ConditionFilter, IPHONE_MODELS, IphoneModel } from '../data/catalog';
+import { ChevronLeft, ChevronRight, MessageCircle, ShieldCheck } from 'lucide-react';
+import { buildWhatsappUrl } from '../data/brandConfig';
+import {
+  ConditionFilter,
+  IPHONE_MODELS,
+  IphoneModel,
+  SeriesFilter,
+} from '../data/catalog';
 import { useReveal } from '../hooks/useReveal';
 
 interface FamilyLineupProps {
   conditionFilter: ConditionFilter;
+  seriesFilter: SeriesFilter;
   onFilterChange: (filter: ConditionFilter) => void;
+  onSeriesChange: (series: SeriesFilter) => void;
   highlightedModelId: string | null;
   onInspectModel: (model: IphoneModel) => void;
   onOpenCompare: () => void;
-  onOpenQuote: (context: {
-    model: string;
-    condition: string;
-    storage: string;
-    finish: string;
-  }) => void;
 }
 
-const FILTERS: ConditionFilter[] = ['Todos', 'Sellados', 'Open Box'];
+const CONDITION_FILTERS: ConditionFilter[] = ['Todos', 'Sellados', 'Open Box'];
+const SERIES_FILTERS: SeriesFilter[] = [
+  'Todas',
+  'Serie 18',
+  'Serie 17',
+  'Serie 15',
+  'Serie 14',
+  'Serie 13',
+];
 
 export const FamilyLineup: React.FC<FamilyLineupProps> = ({
   conditionFilter,
+  seriesFilter,
   onFilterChange,
+  onSeriesChange,
   highlightedModelId,
   onInspectModel,
   onOpenCompare,
-  onOpenQuote,
 }) => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const { ref: sectionRef, visible } = useReveal<HTMLElement>(0.08);
+  const { ref: sectionRef, visible } = useReveal<HTMLElement>(0.02);
   const [selectedFinishes, setSelectedFinishes] = useState<Record<string, number>>({});
-  const [selectedStorages, setSelectedStorages] = useState<Record<string, string>>({});
+  const [selectedVariantIds, setSelectedVariantIds] = useState<Record<string, string>>({});
 
   const visibleModels = IPHONE_MODELS.filter((m) => {
-    if (conditionFilter === 'Todos') return true;
-    if (conditionFilter === 'Sellados') return m.conditions.includes('Sellado');
-    return m.conditions.includes('Open Box');
+    const matchesCondition =
+      conditionFilter === 'Todos' ||
+      (conditionFilter === 'Sellados'
+        ? m.conditions.includes('Sellado')
+        : m.conditions.includes('Open Box'));
+    const matchesSeries = seriesFilter === 'Todas' || m.series === seriesFilter;
+    return matchesCondition && matchesSeries;
   });
 
   const scrollByCards = (direction: -1 | 1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 390, behavior: 'smooth' });
+    scrollerRef.current?.scrollBy({ left: direction * 390, behavior: 'smooth' });
   };
 
   return (
@@ -52,7 +65,6 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
       style={{ backgroundColor: 'var(--bg-band)' }}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        {/* Exact Apple Frame 04 Header Row: "Conoce a la familia." + "Comparar todos los modelos >" */}
         <div
           className={`reveal-up flex flex-col justify-between gap-5 md:flex-row md:items-end ${
             visible ? 'is-visible' : ''
@@ -60,7 +72,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
         >
           <div>
             <span className="mb-2.5 inline-block text-[11px] font-semibold tracking-[0.18em] text-[#A855F7] uppercase">
-              Catálogo verificado en tienda
+              Catálogo oficial IVOX · Series 13 a 18 Pro Max ({visibleModels.length})
             </span>
             <h2
               className="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[48px] lg:text-[54px]"
@@ -71,7 +83,6 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            {/* Condition Segmented Pill Filter */}
             <div
               className="inline-flex rounded-full p-1"
               style={{
@@ -79,7 +90,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                 boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
               }}
             >
-              {FILTERS.map((f) => {
+              {CONDITION_FILTERS.map((f) => {
                 const active = conditionFilter === f;
                 return (
                   <button
@@ -89,11 +100,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                     className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-all duration-300 ${
                       active ? 'bg-[#1D1D1F] text-white dark:bg-white dark:text-black' : ''
                     }`}
-                    style={
-                      active
-                        ? undefined
-                        : { color: 'var(--ink-secondary)' }
-                    }
+                    style={active ? undefined : { color: 'var(--ink-secondary)' }}
                   >
                     {f}
                   </button>
@@ -106,7 +113,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
               onClick={onOpenCompare}
               className="group inline-flex cursor-pointer items-center gap-1 text-[15px] font-medium text-[#0071E3] hover:underline"
             >
-              <span>Comparar todos los modelos</span>
+              <span>Comparar modelos</span>
               <ChevronRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 strokeWidth={1.8}
@@ -114,10 +121,35 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Series quick-filter pills */}
+        <div className="no-scrollbar mt-7 flex items-center gap-2 overflow-x-auto pb-1">
+          {SERIES_FILTERS.map((sf) => {
+            const active = seriesFilter === sf;
+            return (
+              <button
+                key={sf}
+                type="button"
+                onClick={() => {
+                  onSeriesChange(sf);
+                  scrollerRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                }}
+                className="shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-all duration-300"
+                style={{
+                  backgroundColor: active ? '#A855F7' : 'var(--bg-card-elevated)',
+                  color: active ? '#FFFFFF' : 'var(--ink-secondary)',
+                  boxShadow: active ? 'none' : 'inset 0 0 0 1px var(--border-hairline)',
+                }}
+              >
+                {sf}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Horizontal Apple Product Lineup Gallery (Exact Frame 04 / Frame 05 anatomy) */}
-      <div className="mx-auto mt-12 max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      {/* Horizontal Apple Product Lineup Gallery */}
+      <div className="mx-auto mt-10 max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div
           ref={scrollerRef}
           className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
@@ -125,30 +157,54 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
           {visibleModels.map((model) => {
             const finishIndex = selectedFinishes[model.id] ?? 0;
             const activeFinish = model.finishes[finishIndex] ?? model.finishes[0];
-            const activeStorage = selectedStorages[model.id] ?? model.storages[0];
+
+            // Pick variants matching active condition filter when applicable
+            const matchingVariants =
+              conditionFilter === 'Sellados'
+                ? model.variants.filter((v) => v.condition === 'Sellado')
+                : conditionFilter === 'Open Box'
+                ? model.variants.filter((v) => v.condition !== 'Sellado')
+                : model.variants;
+            const availableVariants =
+              matchingVariants.length > 0 ? matchingVariants : model.variants;
+
+            const chosenVariantId = selectedVariantIds[model.id];
+            const activeVariant =
+              availableVariants.find((v) => v.id === chosenVariantId) ?? availableVariants[0];
+
             const isHighlighted = highlightedModelId === model.id;
-            const defaultCondition =
-              conditionFilter === 'Open Box' && model.conditions.includes('Open Box')
-                ? 'Open Box'
-                : model.conditions[0];
+
+            const quoteUrl = buildWhatsappUrl({
+              model: model.name,
+              condition:
+                activeVariant.condition === 'Sellado'
+                  ? 'Nuevo Sellado'
+                  : activeVariant.condition,
+              storage: activeVariant.storage,
+              sim: activeVariant.sim,
+              finish: activeFinish.name,
+              price: activeVariant.price,
+            });
 
             return (
               <article
                 key={model.id}
                 id={`model-${model.id}`}
-                className={`group flex w-[310px] shrink-0 snap-start flex-col items-center text-center transition-transform duration-500 sm:w-[360px] ${
+                className={`group flex w-[314px] shrink-0 snap-start flex-col items-center text-center transition-transform duration-500 sm:w-[362px] ${
                   isHighlighted ? 'scale-[1.01]' : ''
                 }`}
               >
-                {/* Tonal Studio Product Portrait Card (Exact Apple Frame 04 rounded-[28px] card) */}
+                {/* Studio Product Card using exact selected official Apple images */}
                 <button
                   type="button"
                   onClick={() => onInspectModel(model)}
-                  aria-label={`Ver ficha técnica de ${model.name}`}
+                  aria-label={`Ver ficha y todos los precios de ${model.name}`}
                   className={`relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[28px] p-0 text-left transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    isHighlighted ? 'ring-2 ring-[#A855F7] ring-offset-4 ring-offset-transparent' : ''
+                    isHighlighted
+                      ? 'ring-2 ring-[#A855F7] ring-offset-4 ring-offset-transparent'
+                      : 'ring-1 ring-black/6 dark:ring-white/10'
                   }`}
-                  style={{ background: model.cardBackdrop }}
+                  style={{ backgroundColor: activeFinish.isDarkCard ? '#000000' : '#FFFFFF' }}
                 >
                   {model.finishes.map((fin, fIdx) => (
                     <img
@@ -156,35 +212,39 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                       src={fin.image}
                       alt={`${model.name} en acabado ${fin.name}`}
                       loading={fIdx === 0 ? 'eager' : 'lazy'}
-                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04] ${
+                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] ${
                         fIdx === finishIndex
-                          ? 'opacity-100 scale-100'
-                          : 'pointer-events-none opacity-0 scale-[1.02]'
+                          ? 'scale-100 opacity-100'
+                          : 'pointer-events-none scale-[1.02] opacity-0'
                       }`}
                     />
                   ))}
 
-                  {/* Subtle top-left legal verification & condition pill */}
+                  {/* Condition Badges */}
                   <div className="relative z-10 flex flex-wrap gap-1.5 p-4">
                     {model.conditions.map((cond) => (
                       <span
                         key={cond}
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.02em] transition-colors duration-300 ${
                           activeFinish.isDarkCard
-                            ? 'bg-black/50 text-white/95 ring-1 ring-white/18'
-                            : 'bg-white/85 text-[#1D1D1F] ring-1 ring-black/8'
+                            ? 'bg-black/55 text-white/95 ring-1 ring-white/18'
+                            : 'bg-[#F5F5F7]/95 text-[#1D1D1F] ring-1 ring-black/8'
                         }`}
                       >
                         <ShieldCheck className="h-3 w-3 text-[#A855F7]" strokeWidth={2} />
-                        {cond}
+                        {cond === 'Sellado' ? 'Nuevo Sellado' : cond}
                       </span>
                     ))}
                   </div>
                 </button>
 
-                {/* Color Swatch Dots (Exact Apple Frame 05 centered dot row + active finish label) */}
+                {/* Color Swatch Dots */}
                 <div className="mt-5 flex flex-col items-center">
-                  <div className="flex items-center gap-2" role="radiogroup" aria-label={`Acabados de ${model.name}`}>
+                  <div
+                    className="flex items-center gap-2"
+                    role="radiogroup"
+                    aria-label={`Acabados de ${model.name}`}
+                  >
                     {model.finishes.map((finish, idx) => {
                       const selected = idx === finishIndex;
                       return (
@@ -219,8 +279,8 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                   </span>
                 </div>
 
-                {/* Eyebrow + Model Name + 2-line Apple Tagline */}
-                <div className="mt-2.5 flex min-h-[18px] items-center justify-center">
+                {/* Eyebrow + Name + Tagline */}
+                <div className="mt-2 flex min-h-[18px] items-center justify-center">
                   {model.eyebrow && (
                     <span
                       className="text-[12px] font-semibold tracking-[0.01em]"
@@ -246,70 +306,80 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                 </h3>
 
                 <p
-                  className="mt-2 line-clamp-2 max-w-[300px] text-[14.5px] leading-[1.45]"
+                  className="mt-2 line-clamp-2 max-w-[300px] text-[14px] leading-[1.45]"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   {model.tagline}
                 </p>
 
-                {/* Storage Selector Chips + Transparent Price */}
-                <div className="mt-4 flex items-center justify-center gap-1.5">
-                  {model.storages.map((cap) => {
-                    const active = cap === activeStorage;
+                {/* Live Variant Selector Chips (updates exact catalog price & WhatsApp message!) */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 px-1">
+                  {availableVariants.map((variant) => {
+                    const active = variant.id === activeVariant.id;
                     return (
                       <button
-                        key={cap}
+                        key={variant.id}
                         type="button"
                         onClick={() =>
-                          setSelectedStorages((prev) => ({ ...prev, [model.id]: cap }))
+                          setSelectedVariantIds((prev) => ({
+                            ...prev,
+                            [model.id]: variant.id,
+                          }))
                         }
                         className="cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all duration-300"
                         style={{
-                          backgroundColor: active ? 'var(--ink-primary)' : 'var(--bg-card-elevated)',
+                          backgroundColor: active
+                            ? 'var(--ink-primary)'
+                            : 'var(--bg-card-elevated)',
                           color: active ? 'var(--bg-page)' : 'var(--ink-secondary)',
                           boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
                         }}
                       >
-                        {cap}
+                        {variant.label}
                       </button>
                     );
                   })}
                 </div>
 
+                {/* Live Selected Variant Price */}
                 <div className="mt-3.5">
                   <p
-                    className="font-display text-[17px] font-bold tracking-[-0.02em]"
+                    className="font-display text-[22px] font-bold tracking-[-0.025em]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
-                    {model.priceLabel}
+                    {activeVariant.price}
                   </p>
                   <p className="mt-0.5 text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
-                    {model.priceNote}
+                    {activeVariant.condition === 'Sellado'
+                      ? 'Nuevo Sellado'
+                      : activeVariant.condition}{' '}
+                    {activeVariant.storage !== 'Por confirmar'
+                      ? `· ${activeVariant.storage}`
+                      : ''}
+                    {activeVariant.sim !== 'Por confirmar' &&
+                    activeVariant.sim !== 'No especificado'
+                      ? ` · ${activeVariant.sim}`
+                      : ''}
                   </p>
                 </div>
 
-                {/* Exact Apple Frame 05 CTA Pair: Pill Button + Secondary Link > */}
-                <div className="mt-5 flex items-center justify-center gap-5">
+                {/* Direct WhatsApp Quote CTA + Spec Sheet */}
+                <div className="mt-5 flex items-center justify-center gap-4">
+                  <a
+                    href={quoteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#A855F7] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-300 hover:bg-[#9333EA] active:scale-[0.97]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                    <span>Cotizar aquí</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => onInspectModel(model)}
-                    className="cursor-pointer rounded-full bg-[#0071E3] px-5 py-2.5 text-[14px] font-medium text-white transition-all duration-300 hover:bg-[#0077ED] active:scale-[0.97]"
+                    className="group/cta inline-flex cursor-pointer items-center gap-0.5 text-[14px] font-medium text-[#0071E3] hover:underline"
                   >
-                    Más información
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenQuote({
-                        model: model.name,
-                        condition: defaultCondition,
-                        storage: activeStorage,
-                        finish: activeFinish.name,
-                      })
-                    }
-                    className="group/cta inline-flex cursor-pointer items-center gap-0.5 text-[14.5px] font-medium text-[#0071E3] hover:underline"
-                  >
-                    <span>Cotizar</span>
+                    <span>Ver ficha</span>
                     <ChevronRight
                       className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-0.5"
                       strokeWidth={1.8}
@@ -321,7 +391,6 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
           })}
         </div>
 
-        {/* Exact Apple Frame 05 Bottom-Right Prev / Next Circular Buttons */}
         <div className="mt-8 flex items-center justify-end gap-3">
           <button
             type="button"

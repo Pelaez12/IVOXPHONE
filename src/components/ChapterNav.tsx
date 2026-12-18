@@ -15,7 +15,7 @@ export const ChapterNav: React.FC<ChapterNavProps> = ({ onSelectChapter }) => {
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#A855F7]/25 bg-[#A855F7]/10 px-3 py-1 text-[10.5px] font-semibold tracking-[0.18em] text-[#A855F7] uppercase">
-            IVOX PHONE · Revendedor Especialista en Lima
+            IVOX PHONE · Series 13 a 18 Pro Max
           </span>
           <h1
             className="font-display text-[52px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[72px] lg:text-[84px]"

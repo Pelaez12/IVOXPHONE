@@ -43,10 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
-            id="header-ivox-brand"
             href="#inicio"
             className="flex items-center gap-2.5 focus:outline-none"
             aria-label="IVOX PHONE Inicio"
+            id="header-ivox-brand"
           >
             <IvoxLogo variant="auto" />
           </a>
