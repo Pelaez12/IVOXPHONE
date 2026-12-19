@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock, MapPin, MessageCircle, Navigation, Store } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Store } from 'lucide-react';
 import { BRAND_CONFIG, buildWhatsappUrl } from '../data/brandConfig';
 import { useReveal } from '../hooks/useReveal';
+import { GoogleMapsIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './BrandIcons';
 
 interface StoreLocationSectionProps {
   onOpenQuote: (context?: { model?: string; condition?: string }) => void;
@@ -26,7 +27,7 @@ const MAP_TABS: MapTab[] = [
   },
   {
     id: 'route',
-    label: 'Ruta Metro Garzón',
+    label: 'Ruta',
     kind: 'image',
     image: '/images/maps/mapa_ruta_desde_metro_garzon.png',
     alt: 'Mapa de ruta peatonal desde Metro Garzón hasta Galería Center',
@@ -86,7 +87,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
             rel="noreferrer"
             className="group inline-flex items-center gap-2 text-[15px] font-semibold text-[#0071E3] hover:underline"
           >
-            <Navigation className="h-4 w-4" strokeWidth={1.8} />
+            <GoogleMapsIcon className="h-4 w-4 shrink-0" />
             <span>Abrir ruta en Google Maps</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
@@ -102,8 +103,8 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
             }}
           >
             <div className="flex h-full flex-col justify-between rounded-[24px] p-4 sm:p-5">
-              {/* Switcher Pills */}
-              <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1">
+              {/* Switcher Pills — compact on mobile so every tab fits cleanly */}
+              <div className="mb-4 flex flex-wrap gap-1.5 sm:gap-2">
                 {MAP_TABS.map((tab, i) => {
                   const selected = i === activeTab;
                   return (
@@ -111,7 +112,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(i)}
-                      className="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-300"
+                      className="shrink-0 cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-semibold transition-all duration-300 sm:px-3.5 sm:text-[12px]"
                       style={{
                         backgroundColor: selected ? '#A855F7' : 'var(--bg-band)',
                         color: selected ? '#FFFFFF' : 'var(--ink-secondary)',
@@ -145,7 +146,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
                 <span className="flex items-center gap-1.5 font-medium" style={{ color: 'var(--ink-primary)' }}>
-                  <MapPin className="h-4 w-4 text-[#A855F7]" strokeWidth={1.8} />
+                  <GoogleMapsIcon className="h-4 w-4 shrink-0" />
                   {BRAND_CONFIG.location.fullAddress}
                 </span>
                 <span style={{ color: 'var(--ink-muted)' }}>Jesús María · Lima 15072</span>
@@ -206,22 +207,22 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   }}
                 >
                   <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-primary)' }}>
-                    <MessageCircle className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
                     <a
                       href={visitWhatsappUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold hover:text-[#A855F7] hover:underline"
+                      className="font-semibold hover:text-[#25D366] hover:underline"
                     >
                       WhatsApp: {BRAND_CONFIG.productionFields.whatsappDisplay}
                     </a>
                   </div>
                   <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
-                    <Clock className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
+                    <Clock className="h-4 w-4 shrink-0 text-[#A855F7]" strokeWidth={1.7} />
                     <span>{BRAND_CONFIG.productionFields.hours}</span>
                   </div>
                   <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
-                    <MapPin className="h-4 w-4 text-[#A855F7]" strokeWidth={1.7} />
+                    <GoogleMapsIcon className="h-4 w-4 shrink-0" />
                     <span>{BRAND_CONFIG.productionFields.standNumber}</span>
                   </div>
                 </div>
@@ -232,13 +233,14 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                     href={BRAND_CONFIG.social.tiktokUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
                     style={{
                       backgroundColor: 'var(--bg-band)',
                       color: 'var(--ink-primary)',
                       boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
                     }}
                   >
+                    <TikTokIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>TikTok {BRAND_CONFIG.social.tiktokHandle}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#A855F7]" />
                   </a>
@@ -246,13 +248,14 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                     href={BRAND_CONFIG.social.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
                     style={{
                       backgroundColor: 'var(--bg-band)',
                       color: 'var(--ink-primary)',
                       boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
                     }}
                   >
+                    <InstagramIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>Instagram {BRAND_CONFIG.social.instagramHandle}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#A855F7]" />
                   </a>
@@ -265,10 +268,13 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   href={visitWhatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-1 cursor-pointer items-center justify-between rounded-full bg-[#A855F7] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#9333EA] active:scale-[0.98]"
+                  className="group flex flex-1 cursor-pointer items-center justify-between rounded-full bg-[#15803D] py-2.5 pl-4 pr-2.5 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#166534] active:scale-[0.98]"
                 >
-                  <span>Coordinar por WhatsApp</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="inline-flex items-center gap-2">
+                    <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" monochrome />
+                    <span>WhatsApp</span>
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/22 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
                   </span>
                 </a>
@@ -276,13 +282,14 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   href={BRAND_CONFIG.location.googleMapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-opacity hover:opacity-85"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-opacity hover:opacity-85"
                   style={{
                     backgroundColor: 'var(--bg-band)',
                     color: 'var(--ink-primary)',
                     boxShadow: 'inset 0 0 0 1px var(--border-strong)',
                   }}
                 >
+                  <GoogleMapsIcon className="h-4 w-4 shrink-0" />
                   <span>Google Maps</span>
                 </a>
               </div>

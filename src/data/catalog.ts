@@ -146,7 +146,7 @@ export const CHAPTER_ITEMS: ChapterItem[] = [
   {
     id: 'ch-gifts',
     label: 'Regalos IVOX',
-    thumbnail: '/images/studio/essentials-gift-kit.jpg',
+    thumbnail: '/images/studio/thumb-regalos-ivox.jpg',
     action: 'scroll-gifts',
   },
   {
@@ -720,7 +720,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
     id: 'disc-gifts',
     category: 'Accesorios de Regalo',
     headline: 'Sale listo para usar desde el minuto uno.',
-    image: '/images/store/portada_03_minimalista_lujo.jpg',
+    image: '/images/studio/discover-gift-bundle-dark.jpg',
     theme: 'dark',
     modalTitle: 'Pack de accesorios de regalo incluido con tu iPhone',
     modalLead:
@@ -797,10 +797,10 @@ export const SAFE_PURCHASE_STEPS: AccordionStep[] = [
     title: 'Revisión en vivo en mostrador',
     description:
       'Antes de pagar un solo sol, revisamos contigo el equipo en persona: consulta oficial de IMEI en lista blanca OSIPTEL, número de serie en Apple, salud de batería, cámaras, Face ID, True Tone y prueba real con tu chip.',
-    caption: 'Así llegas a IVOX PHONE',
-    captionSub: 'Galería Center · Jr. Mariscal Luzuriaga 355, Jesús María',
-    image: '/images/store/ivox_galeria_center_portada.jpg',
-    layout: 'portrait-showcase',
+    caption: 'Galería Center · Tienda física real',
+    captionSub: 'Jr. Mariscal Luzuriaga 355, Jesús María',
+    image: '/images/store/fachada_galeria_center_real.jpg',
+    layout: 'landscape-fill',
   },
   {
     id: 'step-gallery',
@@ -809,8 +809,8 @@ export const SAFE_PURCHASE_STEPS: AccordionStep[] = [
       'Sin pagos por adelantado ni envíos que nunca llegan. Visítanos directamente en Galería Center, Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072, y sal con tu iPhone protegido y accesorios de regalo en minutos.',
     caption: 'Entrega presencial en tienda',
     captionSub: '100% originales con accesorios de regalo incluidos',
-    image: '/images/store/portada_04_ugc_tienda.jpg',
-    layout: 'portrait-showcase',
+    image: '/images/studio/handover-galeria-center.jpg',
+    layout: 'landscape-fill',
     ctaLabel: 'Abrir en Google Maps',
     ctaHref:
       'https://www.google.com/maps/search/?api=1&query=Jr.+Mariscal+Luzuriaga+355,+Lima+15072/@-12.0747624,-77.0500902,20z',

@@ -1,6 +1,7 @@
 import React from 'react';
-import { BRAND_CONFIG } from '../data/brandConfig';
+import { BRAND_CONFIG, buildWhatsappUrl } from '../data/brandConfig';
 import { IPHONE_MODELS, IphoneModel } from '../data/catalog';
+import { GoogleMapsIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './BrandIcons';
 import { IvoxLogo } from './IvoxLogo';
 
 interface FooterProps {
@@ -114,10 +115,11 @@ export const Footer: React.FC<FooterProps> = ({
                     href={BRAND_CONFIG.social.tiktokUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="transition-colors hover:text-[#A855F7]"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
-                    TikTok · {BRAND_CONFIG.social.tiktokHandle}
+                    <TikTokIcon className="h-4 w-4 shrink-0" />
+                    <span>TikTok · {BRAND_CONFIG.social.tiktokHandle}</span>
                   </a>
                 </li>
                 <li>
@@ -125,10 +127,23 @@ export const Footer: React.FC<FooterProps> = ({
                     href={BRAND_CONFIG.social.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="transition-colors hover:text-[#A855F7]"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
-                    Instagram · {BRAND_CONFIG.social.instagramHandle}
+                    <InstagramIcon className="h-4 w-4 shrink-0" />
+                    <span>Instagram · {BRAND_CONFIG.social.instagramHandle}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={buildWhatsappUrl({ model: 'consulta general desde el catálogo' })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#25D366]"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span>WhatsApp · {BRAND_CONFIG.productionFields.whatsappDisplay}</span>
                   </a>
                 </li>
                 <li>
@@ -136,10 +151,11 @@ export const Footer: React.FC<FooterProps> = ({
                     href={BRAND_CONFIG.location.googleMapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="transition-colors hover:text-[#A855F7]"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
-                    Google Maps · Galería Center
+                    <GoogleMapsIcon className="h-4 w-4 shrink-0" />
+                    <span>Google Maps · Galería Center</span>
                   </a>
                 </li>
               </ul>

@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Gift,
-  MessageCircle,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -14,6 +13,7 @@ import {
   buildWhatsappUrl,
 } from '../data/brandConfig';
 import { DiscoverCard, IPHONE_MODELS, IphoneModel } from '../data/catalog';
+import { WhatsAppIcon } from './BrandIcons';
 
 interface ModalShellProps {
   onClose: () => void;
@@ -249,7 +249,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
               rel="noreferrer"
               className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#9333EA]"
             >
-              <MessageCircle className="h-4 w-4" strokeWidth={2} />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
               <span>Cotizar aquí</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
@@ -317,7 +317,7 @@ export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({ card, 
           rel="noreferrer"
           className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#9333EA]"
         >
-          <MessageCircle className="h-4 w-4" strokeWidth={2} />
+          <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
           <span>Consultar por WhatsApp</span>
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
         </a>
@@ -469,7 +469,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
                 rel="noreferrer"
                 className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#A855F7] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#9333EA]"
               >
-                <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" monochrome />
                 <span>Cotizar aquí</span>
               </a>
             </div>
@@ -546,8 +546,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
 
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[580px]">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A855F7]/12 px-3 py-1 text-[11px] font-semibold text-[#A855F7]">
-        <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/12 px-3 py-1 text-[11px] font-semibold text-[#1EBE5B]">
+        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
         WhatsApp Oficial · {BRAND_CONFIG.productionFields.whatsappDisplay}
       </span>
       <h3 className="mt-2.5 font-display text-[26px] font-bold tracking-[-0.03em] sm:text-[30px]">
@@ -648,9 +648,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A855F7] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#9333EA]"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#166534]"
         >
-          <MessageCircle className="h-4 w-4" strokeWidth={2} />
+          <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
           <span>Enviar por WhatsApp</span>
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
         </a>

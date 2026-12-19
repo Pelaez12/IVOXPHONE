@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowUpRight, ChevronRight, Pause, Play } from 'lucide-react';
 import { buildWhatsappUrl } from '../data/brandConfig';
 import { HERO_SLIDES, HeroSlide } from '../data/catalog';
+import { GoogleMapsIcon, WhatsAppIcon } from './BrandIcons';
 
 interface HeroCarouselProps {
   onInspectModel: (modelId: string) => void;
@@ -80,16 +81,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
               </div>
             ))}
 
-            <div className="relative z-10 flex flex-col justify-between gap-6 px-6 pt-8 sm:px-12 sm:pt-11 md:flex-row md:items-start lg:px-14 lg:pt-12">
+            <div className="relative z-10 flex flex-col justify-between gap-5 px-5 pt-7 sm:gap-6 sm:px-12 sm:pt-11 md:flex-row md:items-start lg:px-14 lg:pt-12">
               <div className="max-w-[600px]">
-                <span className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-white/90">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#A855F7]" />
-                  {currentSlide.badgeText}
+                <span className="mb-2.5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10.5px] font-semibold tracking-[0.03em] text-white/90 sm:text-[11px]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A855F7]" />
+                  <span className="leading-tight">{currentSlide.badgeText}</span>
                 </span>
-                <h2 className="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-[50px] lg:text-[56px]">
+                <h2 className="font-display text-[32px] font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-[50px] lg:text-[56px]">
                   {currentSlide.modelName}
                 </h2>
-                <p className="mt-2 text-[18px] font-medium leading-[1.3] tracking-[-0.015em] text-white/85 sm:text-[23px]">
+                <p className="mt-2 text-[16px] font-medium leading-[1.32] tracking-[-0.015em] text-white/85 sm:text-[23px]">
                   {currentSlide.headline}
                 </p>
               </div>
@@ -98,8 +99,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 {isStoreSlide ? (
                   <a
                     href="#ubicacion"
-                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-5 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
+                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-4 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
                   >
+                    <GoogleMapsIcon className="h-4 w-4 shrink-0" monochrome />
                     <span>{currentSlide.primaryCta}</span>
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -110,8 +112,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                     href={whatsappHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-5 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
+                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-4 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
                   >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
                     <span>{currentSlide.primaryCta}</span>
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/18 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />

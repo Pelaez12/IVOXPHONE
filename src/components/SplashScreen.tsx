@@ -17,9 +17,9 @@ const MovingDots: React.FC = () => (
         r={index === 0 ? 0 : 3}
         animate={{ cx: [4, 4, 12, 20, 20, 4], r: [0, 3, 3, 3, 0, 0] }}
         transition={{
-          duration: 2.004,
+          duration: 1.35,
           repeat: Infinity,
-          delay: -index * 0.501,
+          delay: -index * 0.3375,
           times: [0, 0.2495, 0.499, 0.7485, 0.998, 1],
           ease: [0.36, 0.6, 0.31, 1],
         }}
@@ -113,25 +113,25 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ replayKey = 0, onCom
       }
     };
 
-    // Exact FLEXQR SplashScreen choreography timeline (0s -> 6.72s)
+    // Snappy IVOX intro choreography (~2.8s total instead of 6.75s)
     const timers: number[] = [];
-    timers.push(window.setTimeout(measureDock, 120));
-    timers.push(window.setTimeout(() => setPhase('logo'), 3200));
-    timers.push(window.setTimeout(() => setPhase('question'), 4250));
+    timers.push(window.setTimeout(measureDock, 80));
+    timers.push(window.setTimeout(() => setPhase('logo'), 820));
+    timers.push(window.setTimeout(() => setPhase('question'), 1400));
     timers.push(window.setTimeout(() => {
       measureDock();
       setPhase('return');
-    }, 5800));
-    timers.push(window.setTimeout(() => setPhase('dock'), 6050));
+    }, 2120));
+    timers.push(window.setTimeout(() => setPhase('dock'), 2280));
     timers.push(
       window.setTimeout(() => {
         if (header) {
-          header.style.transition = 'opacity 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+          header.style.transition = 'opacity 200ms cubic-bezier(0.22, 1, 0.36, 1)';
           header.style.opacity = '1';
         }
-      }, 6440)
+      }, 2560)
     );
-    timers.push(window.setTimeout(finish, 6750));
+    timers.push(window.setTimeout(finish, 2800));
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
@@ -174,7 +174,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ replayKey = 0, onCom
         className="intro-black"
         initial={{ opacity: 1 }}
         animate={{ opacity: isDocking ? 0 : 1 }}
-        transition={{ duration: 0.65, ease: EASE_OUT }}
+        transition={{ duration: 0.45, ease: EASE_OUT }}
       />
 
       <div className="intro-stage" aria-hidden="true">
@@ -208,12 +208,12 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ replayKey = 0, onCom
           transition={
             isDocking
               ? {
-                  x: { duration: 0.55, ease: EASE_OUT },
-                  y: { duration: 0.55, ease: EASE_OUT },
-                  scale: { duration: 0.55, ease: EASE_OUT },
-                  opacity: { delay: 0.36, duration: 0.24, ease: EASE_OUT },
+                  x: { duration: 0.42, ease: EASE_OUT },
+                  y: { duration: 0.42, ease: EASE_OUT },
+                  scale: { duration: 0.42, ease: EASE_OUT },
+                  opacity: { delay: 0.28, duration: 0.18, ease: EASE_OUT },
                 }
-              : { duration: 0.3, ease: EASE_OUT }
+              : { duration: 0.24, ease: EASE_OUT }
           }
         >
           <motion.span
@@ -247,8 +247,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ replayKey = 0, onCom
           }
           transition={
             isQuestionVisible
-              ? { delay: 0.22, duration: 0.42, ease: EASE_OUT }
-              : { duration: 0.24, ease: EASE_OUT }
+              ? { delay: 0.12, duration: 0.32, ease: EASE_OUT }
+              : { duration: 0.2, ease: EASE_OUT }
           }
         >
           <span>¿Cuál será tu</span>

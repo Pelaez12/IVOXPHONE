@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Moon, Sun, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from './BrandIcons';
 import { IvoxLogo } from './IvoxLogo';
 
 interface NavbarProps {
@@ -126,27 +127,28 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Subtle Legal Trust Micro-Ribbon (Apple Store promo ribbon pattern) */}
       <div
-        className="w-full px-4 py-2.5 text-center text-[12px] leading-snug sm:text-[13px]"
+        className="w-full px-4 py-2 text-center text-[12px] leading-snug sm:py-2.5 sm:text-[13px]"
         style={{
           backgroundColor: 'var(--bg-band)',
           color: 'var(--ink-secondary)',
           borderBottom: '1px solid var(--border-hairline)',
         }}
       >
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" strokeWidth={1.8} />
-          <span>
-            Equipos <strong style={{ color: 'var(--ink-primary)' }}>100% originales en lista blanca OSIPTEL</strong> ·
-            Entrega inmediata sin pagos por adelantado en{' '}
-            <a
-              href="#ubicacion"
-              className="font-semibold text-[#A855F7] underline-offset-4 hover:underline"
-            >
-              Galería Center, Jesús María
-            </a>
-            .
-          </span>
-        </div>
+        <p className="mx-auto max-w-[1280px]">
+          <ShieldCheck
+            className="mr-1.5 inline-block h-3.5 w-3.5 align-[-2px] text-[#A855F7]"
+            strokeWidth={1.9}
+          />
+          Equipos <strong style={{ color: 'var(--ink-primary)' }}>100% originales en lista blanca OSIPTEL</strong> ·
+          Entrega inmediata sin pagos adelantados en{' '}
+          <a
+            href="#ubicacion"
+            className="font-semibold text-[#A855F7] underline-offset-4 hover:underline"
+          >
+            Galería Center, Jesús María
+          </a>
+          .
+        </p>
       </div>
 
       {/* Full-Screen Staggered Glass Mobile Drawer */}
@@ -210,9 +212,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               setMenuOpen(false);
               onOpenQuote();
             }}
-            className="flex w-full items-center justify-between rounded-full bg-[#A855F7] py-3 pl-6 pr-3 text-base font-semibold text-white"
+            className="flex w-full items-center justify-between rounded-full bg-[#15803D] py-3 pl-5 pr-3 text-base font-semibold text-white"
           >
-            <span>Cotizar por WhatsApp</span>
+            <span className="inline-flex items-center gap-2">
+              <WhatsAppIcon className="h-5 w-5 shrink-0" monochrome />
+              <span>Cotizar por WhatsApp</span>
+            </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
             </span>

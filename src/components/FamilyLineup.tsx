@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { buildWhatsappUrl } from '../data/brandConfig';
 import {
   ConditionFilter,
@@ -8,6 +8,7 @@ import {
   SeriesFilter,
 } from '../data/catalog';
 import { useReveal } from '../hooks/useReveal';
+import { WhatsAppIcon } from './BrandIcons';
 
 interface FamilyLineupProps {
   conditionFilter: ConditionFilter;
@@ -190,16 +191,34 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
               <article
                 key={model.id}
                 id={`model-${model.id}`}
-                className={`group flex w-[314px] shrink-0 snap-start flex-col items-center text-center transition-transform duration-500 sm:w-[362px] ${
+                className={`group flex w-[288px] shrink-0 snap-start flex-col items-center text-center transition-transform duration-500 sm:w-[362px] ${
                   isHighlighted ? 'scale-[1.01]' : ''
                 }`}
               >
+                {/* Condition badges kept neatly above the studio frame so camera lenses stay unobstructed */}
+                <div className="mb-2.5 flex min-h-[26px] flex-wrap items-center justify-center gap-1.5">
+                  {model.conditions.map((cond) => (
+                    <span
+                      key={cond}
+                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-[0.02em]"
+                      style={{
+                        backgroundColor: 'var(--bg-card-elevated)',
+                        color: 'var(--ink-primary)',
+                        boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
+                      }}
+                    >
+                      <ShieldCheck className="h-3 w-3 text-[#A855F7]" strokeWidth={2} />
+                      {cond === 'Sellado' ? 'Nuevo Sellado' : cond}
+                    </span>
+                  ))}
+                </div>
+
                 {/* Studio Product Card using exact selected official Apple images */}
                 <button
                   type="button"
                   onClick={() => onInspectModel(model)}
                   aria-label={`Ver ficha y todos los precios de ${model.name}`}
-                  className={`relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[28px] p-0 text-left transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  className={`relative h-[308px] w-full cursor-pointer overflow-hidden rounded-[28px] p-0 text-left transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] sm:h-auto sm:aspect-[3/4] ${
                     isHighlighted
                       ? 'ring-2 ring-[#A855F7] ring-offset-4 ring-offset-transparent'
                       : 'ring-1 ring-black/6 dark:ring-white/10'
@@ -212,34 +231,17 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                       src={fin.image}
                       alt={`${model.name} en acabado ${fin.name}`}
                       loading={fIdx === 0 ? 'eager' : 'lazy'}
-                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] ${
+                      className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] ${
                         fIdx === finishIndex
                           ? 'scale-100 opacity-100'
                           : 'pointer-events-none scale-[1.02] opacity-0'
                       }`}
                     />
                   ))}
-
-                  {/* Condition Badges */}
-                  <div className="relative z-10 flex flex-wrap gap-1.5 p-4">
-                    {model.conditions.map((cond) => (
-                      <span
-                        key={cond}
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.02em] transition-colors duration-300 ${
-                          activeFinish.isDarkCard
-                            ? 'bg-black/55 text-white/95 ring-1 ring-white/18'
-                            : 'bg-[#F5F5F7]/95 text-[#1D1D1F] ring-1 ring-black/8'
-                        }`}
-                      >
-                        <ShieldCheck className="h-3 w-3 text-[#A855F7]" strokeWidth={2} />
-                        {cond === 'Sellado' ? 'Nuevo Sellado' : cond}
-                      </span>
-                    ))}
-                  </div>
                 </button>
 
                 {/* Color Swatch Dots */}
-                <div className="mt-5 flex flex-col items-center">
+                <div className="mt-4 flex flex-col items-center sm:mt-5">
                   <div
                     className="flex items-center gap-2"
                     role="radiogroup"
@@ -371,7 +373,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                     rel="noreferrer"
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#A855F7] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all duration-300 hover:bg-[#9333EA] active:scale-[0.97]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
                     <span>Cotizar aquí</span>
                   </a>
                   <button

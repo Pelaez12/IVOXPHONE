@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { ChevronDown, ExternalLink, MapPin } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 import { SAFE_PURCHASE_STEPS } from '../data/catalog';
 import { useReveal } from '../hooks/useReveal';
+import { GoogleMapsIcon } from './BrandIcons';
 
 export const SafePurchaseAccordion: React.FC = () => {
   const [openIndex, setOpenIndex] = useState(0);
   const { ref, visible } = useReveal<HTMLElement>(0.01);
-  const activeStep = SAFE_PURCHASE_STEPS[openIndex];
 
   return (
     <section id="paso-a-paso" ref={ref} className="w-full py-24 sm:py-28">
@@ -85,6 +85,7 @@ export const SafePurchaseAccordion: React.FC = () => {
                               rel="noreferrer"
                               className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0071E3] hover:underline"
                             >
+                              <GoogleMapsIcon className="h-4 w-4 shrink-0" />
                               <span>{step.ctaLabel}</span>
                               <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
                             </a>
@@ -97,9 +98,9 @@ export const SafePurchaseAccordion: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Visual Showcase Column — preserves 100% of vertical 9:16 IVOX portrait covers without cropping */}
+            {/* Right Visual Showcase Column */}
             <div className="p-4 sm:p-6 lg:col-span-6 lg:p-8">
-              <div className="relative flex h-[540px] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#0B0B0F] sm:h-[620px]">
+              <div className="relative flex h-[320px] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#0B0B0F] sm:h-[440px] lg:h-[480px]">
                 {SAFE_PURCHASE_STEPS.map((step, idx) => {
                   const isActive = idx === openIndex;
                   const isPortrait = step.layout === 'portrait-showcase';
@@ -167,11 +168,11 @@ export const SafePurchaseAccordion: React.FC = () => {
                         }}
                       />
                       <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5 rounded-full bg-black/70 px-3.5 py-2 text-white ring-1 ring-white/15">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" strokeWidth={2} />
+                        <div className="flex items-center gap-2.5 rounded-full bg-black/72 px-3.5 py-2 text-white ring-1 ring-white/15 backdrop-blur-md">
+                          <GoogleMapsIcon className="h-4 w-4 shrink-0" />
                           <div className="text-left leading-tight">
-                            <p className="text-[12px] font-semibold">{activeStep.caption}</p>
-                            <p className="text-[10.5px] text-white/75">{activeStep.captionSub}</p>
+                            <p className="text-[12px] font-semibold">{step.caption}</p>
+                            <p className="text-[10.5px] text-white/75">{step.captionSub}</p>
                           </div>
                         </div>
                       </div>

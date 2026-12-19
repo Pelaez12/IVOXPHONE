@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { WhatsAppIcon } from './components/BrandIcons';
 import { SplashScreen } from './components/SplashScreen';
 import { Navbar } from './components/Navbar';
 import { ChapterNav } from './components/ChapterNav';
@@ -16,6 +17,7 @@ import {
   QuoteContext,
   QuoteModal,
 } from './components/Modals';
+import { buildWhatsappUrl } from './data/brandConfig';
 import {
   ChapterItem,
   ConditionFilter,
@@ -149,6 +151,17 @@ export const App: React.FC = () => {
             onClose={() => setQuoteContext(null)}
           />
         )}
+
+        {/* Quick one-thumb WhatsApp button on mobile viewports */}
+        <a
+          href={buildWhatsappUrl({ model: 'consulta desde celular' })}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Cotizar por WhatsApp"
+          className="fixed right-4 bottom-5 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#15803D] text-white shadow-[0_10px_28px_rgba(21,128,61,0.42)] ring-2 ring-white/80 transition-transform duration-300 active:scale-95 md:hidden"
+        >
+          <WhatsAppIcon className="h-6.5 w-6.5" monochrome />
+        </a>
       </div>
     </>
   );
