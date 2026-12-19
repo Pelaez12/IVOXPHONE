@@ -83,20 +83,26 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
     parts.push('estoy interesado en cotizar un iPhone');
   }
 
+  const isSkip = (val?: string) =>
+    !val || val === 'Por confirmar' || val === 'No especificado' || val === 'Todos los colores';
+  const isPriceInquiry = !params.price || params.price === 'Consultar precio';
+
   const details: string[] = [];
-  if (params.condition) details.push(`Condición: ${params.condition}`);
-  if (params.storage) details.push(`Capacidad: ${params.storage}`);
-  if (params.sim && params.sim !== 'Por confirmar' && params.sim !== 'No especificado') {
-    details.push(`SIM: ${params.sim}`);
-  }
-  if (params.finish) details.push(`Color: ${params.finish}`);
-  if (params.price) details.push(`Precio catálogo: ${params.price}`);
+  if (!isSkip(params.condition)) details.push(`Condición: ${params.condition}`);
+  if (!isSkip(params.storage)) details.push(`Capacidad: ${params.storage}`);
+  if (!isSkip(params.sim)) details.push(`SIM: ${params.sim}`);
+  if (!isSkip(params.finish)) details.push(`Color: ${params.finish}`);
+  if (!isPriceInquiry) details.push(`Precio catálogo: ${params.price}`);
 
   if (details.length > 0) {
     parts.push(`(${details.join(' · ')})`);
   }
 
-  parts.push('¿Tienen stock disponible para recojo en Galería Center, Jesús María?');
+  if (isPriceInquiry) {
+    parts.push('¿Me podrías confirmar precio de hoy, capacidades y stock disponible en Galería Center, Jesús María?');
+  } else {
+    parts.push('¿Tienen stock disponible para recojo en Galería Center, Jesús María?');
+  }
   return parts.join(' ');
 }
 

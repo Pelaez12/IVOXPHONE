@@ -172,11 +172,20 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
                   >
                     <div className="leading-tight">
                       <p className="text-[12.5px] font-semibold">
-                        {v.storage !== 'Por confirmar' ? v.storage : 'Consultar versión'}
-                        {v.sim !== 'Por confirmar' && v.sim !== 'No especificado' ? ` · ${v.sim}` : ''}
+                        {v.storage !== 'Por confirmar'
+                          ? `${v.storage}${
+                              v.sim !== 'Por confirmar' && v.sim !== 'No especificado' ? ` · ${v.sim}` : ''
+                            }`
+                          : v.price === 'Consultar precio'
+                          ? 'Capacidades disponibles'
+                          : v.label}
                       </p>
                       <p className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                        {v.condition === 'Sellado' ? 'Nuevo Sellado' : v.condition}
+                        {v.condition === 'Sellado'
+                          ? 'Nuevo Sellado'
+                          : v.condition === 'Por confirmar'
+                          ? 'Sellado / Open Box'
+                          : v.condition}
                       </p>
                     </div>
                     <span className="font-display text-[15px] font-bold text-[#A855F7]">
@@ -597,7 +606,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           >
             {modelObj.variants.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.label} — {v.price}
+                {v.price === 'Consultar precio' ? v.label : `${v.label} — ${v.price}`}
               </option>
             ))}
           </select>

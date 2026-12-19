@@ -25,6 +25,7 @@ const SERIES_FILTERS: SeriesFilter[] = [
   'Todas',
   'Serie 18',
   'Serie 17',
+  'Serie 16',
   'Serie 15',
   'Serie 14',
   'Serie 13',
@@ -346,22 +347,34 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                 {/* Live Selected Variant Price */}
                 <div className="mt-3.5">
                   <p
-                    className="font-display text-[22px] font-bold tracking-[-0.025em]"
-                    style={{ color: 'var(--ink-primary)' }}
+                    className="font-display text-[21px] font-bold tracking-[-0.025em] sm:text-[22px]"
+                    style={{
+                      color:
+                        activeVariant.price === 'Consultar precio'
+                          ? '#A855F7'
+                          : 'var(--ink-primary)',
+                    }}
                   >
                     {activeVariant.price}
                   </p>
                   <p className="mt-0.5 text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
-                    {activeVariant.condition === 'Sellado'
-                      ? 'Nuevo Sellado'
-                      : activeVariant.condition}{' '}
-                    {activeVariant.storage !== 'Por confirmar'
-                      ? `· ${activeVariant.storage}`
-                      : ''}
-                    {activeVariant.sim !== 'Por confirmar' &&
-                    activeVariant.sim !== 'No especificado'
-                      ? ` · ${activeVariant.sim}`
-                      : ''}
+                    {activeVariant.condition === 'Por confirmar' &&
+                    activeVariant.storage === 'Por confirmar'
+                      ? model.priceNote
+                      : `${
+                          activeVariant.condition === 'Sellado'
+                            ? 'Nuevo Sellado'
+                            : activeVariant.condition
+                        }${
+                          activeVariant.storage !== 'Por confirmar'
+                            ? ` · ${activeVariant.storage}`
+                            : ''
+                        }${
+                          activeVariant.sim !== 'Por confirmar' &&
+                          activeVariant.sim !== 'No especificado'
+                            ? ` · ${activeVariant.sim}`
+                            : ''
+                        }`}
                   </p>
                 </div>
 

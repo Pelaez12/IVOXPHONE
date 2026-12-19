@@ -32,38 +32,37 @@ export const Footer: React.FC<FooterProps> = ({
             iPhone en IVOX
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-3">
-            <div>
+          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-12">
+            <div className="sm:col-span-6">
               <h3 className="text-[12.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                Conoce el iPhone
+                Conoce el iPhone ({IPHONE_MODELS.length} modelos)
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
                 {IPHONE_MODELS.map((m) => (
                   <li key={m.id}>
                     <button
                       type="button"
                       onClick={() => onSelectModel(m)}
-                      className="cursor-pointer font-display text-[20px] font-bold tracking-[-0.02em] transition-colors hover:text-[#A855F7] sm:text-[22px]"
+                      className="cursor-pointer text-left font-display text-[17px] font-bold tracking-[-0.02em] transition-colors hover:text-[#A855F7] sm:text-[18.5px]"
                       style={{ color: 'var(--ink-primary)' }}
                     >
                       {m.name}
                     </button>
                   </li>
                 ))}
-                <li className="pt-2">
-                  <button
-                    type="button"
-                    onClick={onOpenCompare}
-                    className="cursor-pointer text-[14.5px] font-semibold transition-colors hover:text-[#A855F7]"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    Comparar los modelos de iPhone
-                  </button>
-                </li>
               </ul>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={onOpenCompare}
+                  className="cursor-pointer text-[14.5px] font-semibold text-[#0071E3] hover:underline"
+                >
+                  Comparar los modelos de iPhone →
+                </button>
+              </div>
             </div>
 
-            <div>
+            <div className="sm:col-span-3">
               <h3 className="text-[12.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
                 Compra segura en IVOX
               </h3>
@@ -105,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({
               </ul>
             </div>
 
-            <div>
+            <div className="sm:col-span-3">
               <h3 className="text-[12.5px] font-semibold" style={{ color: 'var(--ink-muted)' }}>
                 Canales Oficiales
               </h3>
