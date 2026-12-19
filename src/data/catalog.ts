@@ -77,6 +77,7 @@ export interface DiscoverCard {
   category: string;
   headline: string;
   image: string;
+  imageLayout?: 'full-bleed' | 'below-header';
   theme: 'dark' | 'light';
   modalTitle: string;
   modalLead: string;
@@ -768,6 +769,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
     category: 'Comunidad IVOX',
     headline: 'Clientes felices todos los días.',
     image: '/images/store/cliente_feliz_entrega_inmediata.jpg',
+    imageLayout: 'below-header',
     theme: 'dark',
     modalTitle: 'Entregas presenciales reales en Jesús María',
     modalLead:

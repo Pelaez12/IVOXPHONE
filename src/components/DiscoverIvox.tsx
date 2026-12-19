@@ -51,6 +51,7 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
         >
           {DISCOVER_CARDS.map((card) => {
             const isLight = card.theme === 'light';
+            const isBelowHeader = card.imageLayout === 'below-header';
             return (
               <article
                 key={card.id}
@@ -66,48 +67,92 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
                 aria-label={`Más información sobre ${card.category}`}
                 className="group relative flex h-[540px] w-[308px] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-[28px] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 sm:h-[620px] sm:w-[372px]"
                 style={{
-                  backgroundColor: isLight ? '#F5F5F7' : '#000000',
+                  backgroundColor: isLight ? '#F5F5F7' : '#0B0B0F',
                   boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
                 }}
               >
-                {/* Edge-to-Edge Studio / Store Photography */}
-                <img
-                  src={card.image}
-                  alt={card.headline}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
-                />
+                {isBelowHeader ? (
+                  <>
+                    {/* Clean dark editorial header so text never covers the subject's face */}
+                    <div className="relative z-10 shrink-0 px-7 pt-4 pb-2 sm:px-8 sm:pt-5 sm:pb-2">
+                      <p className="text-[13px] font-semibold tracking-[0.01em] text-white/80">
+                        {card.category}
+                      </p>
+                      <h3 className="mt-1 font-display text-[22px] font-bold leading-[1.1] tracking-[-0.025em] text-white sm:text-[24px]">
+                        {card.headline}
+                      </h3>
+                    </div>
 
-                {/* Top gradient scrim ensuring effortless typography legibility */}
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background: isLight
-                      ? 'linear-gradient(180deg, rgba(245,245,247,0.96) 0%, rgba(245,245,247,0.75) 34%, rgba(245,245,247,0) 60%)'
-                      : 'linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,0.08) 68%, rgba(0,0,0,0.5) 100%)',
-                  }}
-                />
+                    {/* Cropped photo seated below header showing full face and complete IVOX bag */}
+                    <div className="relative min-h-0 flex-1 overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt={card.headline}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-x-0 top-0 h-2.5"
+                        style={{
+                          background: 'linear-gradient(180deg, #0B0B0F 0%, rgba(11,11,15,0) 100%)',
+                        }}
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+                        style={{
+                          background: 'linear-gradient(0deg, rgba(11,11,15,0.34) 0%, rgba(11,11,15,0) 100%)',
+                        }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* Edge-to-Edge Studio / Store Photography */}
+                    <img
+                      src={card.image}
+                      alt={card.headline}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
+                    />
 
-                {/* Top-Left Category Eyebrow + Bold Display Headline */}
-                <div className="relative z-10 p-7 sm:p-8">
-                  <p
-                    className={`text-[13.5px] font-semibold tracking-[0.01em] ${
-                      isLight ? 'text-[#1D1D1F]/75' : 'text-white/80'
-                    }`}
-                  >
-                    {card.category}
-                  </p>
-                  <h3
-                    className={`mt-2.5 font-display text-[25px] font-bold leading-[1.14] tracking-[-0.025em] sm:text-[28px] ${
-                      isLight ? 'text-[#1D1D1F]' : 'text-white'
-                    }`}
-                  >
-                    {card.headline}
-                  </h3>
-                </div>
+                    {/* Top gradient scrim ensuring effortless typography legibility */}
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background: isLight
+                          ? 'linear-gradient(180deg, rgba(245,245,247,0.96) 0%, rgba(245,245,247,0.75) 34%, rgba(245,245,247,0) 60%)'
+                          : 'linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.48) 38%, rgba(0,0,0,0.08) 68%, rgba(0,0,0,0.5) 100%)',
+                      }}
+                    />
+
+                    {/* Top-Left Category Eyebrow + Bold Display Headline */}
+                    <div className="relative z-10 p-7 sm:p-8">
+                      <p
+                        className={`text-[13.5px] font-semibold tracking-[0.01em] ${
+                          isLight ? 'text-[#1D1D1F]/75' : 'text-white/80'
+                        }`}
+                      >
+                        {card.category}
+                      </p>
+                      <h3
+                        className={`mt-2.5 font-display text-[25px] font-bold leading-[1.14] tracking-[-0.025em] sm:text-[28px] ${
+                          isLight ? 'text-[#1D1D1F]' : 'text-white'
+                        }`}
+                      >
+                        {card.headline}
+                      </h3>
+                    </div>
+                  </>
+                )}
 
                 {/* Exact Apple Bottom-Right Circular "+" Expansion Button */}
-                <div className="relative z-10 flex items-center justify-end p-5 sm:p-6">
+                <div
+                  className={
+                    isBelowHeader
+                      ? 'pointer-events-none absolute right-5 bottom-5 z-10 sm:right-6 sm:bottom-6'
+                      : 'relative z-10 flex items-center justify-end p-5 sm:p-6'
+                  }
+                >
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-110 ${
                       isLight
