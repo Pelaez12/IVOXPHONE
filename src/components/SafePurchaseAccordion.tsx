@@ -13,7 +13,7 @@ export const SafePurchaseAccordion: React.FC = () => {
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className={`reveal-up ${visible ? 'is-visible' : ''}`}>
           <span className="mb-2.5 inline-block text-[11px] font-semibold tracking-[0.18em] text-[#A855F7] uppercase">
-            Cero pagos adelantados · 100% presencial
+            Reserva con 50% · Entrega 100% presencial
           </span>
           <h2
             className="font-display text-[36px] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[48px] lg:text-[54px]"

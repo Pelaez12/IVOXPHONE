@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             strokeWidth={1.9}
           />
           Equipos <strong style={{ color: 'var(--ink-primary)' }}>100% originales en lista blanca OSIPTEL</strong> ·
-          Entrega inmediata sin pagos adelantados en{' '}
+          Reserva con 50% de adelanto y cancela el saldo en{' '}
           <a
             href="#ubicacion"
             className="font-semibold text-[#A855F7] underline-offset-4 hover:underline"

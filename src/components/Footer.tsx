@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <a href="#descubre" className="transition-colors hover:text-[#A855F7]" style={{ color: 'var(--ink-primary)' }}>
-                    Política Anti-Estafa (Cero pagos adelantados)
+                    Reserva Segura (50% de adelanto)
                   </a>
                 </li>
                 <li>
@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({
               IVOX PHONE es un revendedor físico independiente especializado en equipos iPhone 100% originales (Sellados de fábrica y Open Box seleccionados). Apple, el logotipo de Apple, iPhone, AirPods y MagSafe son marcas comerciales registradas de Apple Inc. en EE. UU. y otros países.
             </li>
             <li>
-              Todos los equipos se entregan verificados presencialmente en tienda: validación de IMEI en lista blanca OSIPTEL, consulta de número de serie oficial, revisión de estética, batería, cámaras y sensores antes de realizar cualquier pago.
+              Todos los equipos se entregan verificados presencialmente en tienda (reserva con 50% de adelanto): validación de IMEI en lista blanca OSIPTEL, consulta de número de serie oficial, revisión de estética, batería, cámaras y sensores antes de cancelar el saldo restante.
             </li>
             <li>
               Los precios referenciales en soles (S/) mostrados en modelos seleccionados están sujetos a disponibilidad diaria de stock, capacidad de almacenamiento, condición (Sellado u Open Box) y tipo de cambio vigente en tienda.
