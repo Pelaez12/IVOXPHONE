@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowUpRight, ChevronRight, Pause, Play } from 'lucide-react';
 import { buildWhatsappUrl } from '../data/brandConfig';
 import { HERO_SLIDES, HeroSlide } from '../data/catalog';
@@ -11,10 +11,30 @@ interface HeroCarouselProps {
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const touchStartX = useRef<number | null>(null);
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
+
+  const prevSlide = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) >= 42) {
+      if (delta < 0) nextSlide();
+      else prevSlide();
+    }
+  };
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -57,7 +77,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
           className="relative overflow-hidden rounded-[26px] transition-colors duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]"
           style={{ backgroundColor: '#000000' }}
         >
-          <div className="relative flex min-h-[540px] flex-col justify-between sm:min-h-[620px] lg:min-h-[680px]">
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex min-h-[520px] flex-col justify-between sm:min-h-[620px] lg:min-h-[680px]"
+          >
             {HERO_SLIDES.map((slide, idx) => (
               <div
                 key={slide.id}
@@ -69,6 +93,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 <img
                   src={slide.image}
                   alt={slide.modelName}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   className={`h-full w-full object-cover ${slide.imagePosition ?? 'object-center'}`}
                 />
                 <div
@@ -95,11 +122,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 md:pt-2">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:pt-2">
                 {isStoreSlide ? (
                   <a
                     href="#ubicacion"
-                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-4 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
+                    className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] py-1.5 pl-3.5 pr-1.5 text-[13.5px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98] sm:gap-2.5 sm:py-2 sm:pl-4 sm:pr-2 sm:text-[14px]"
                   >
                     <GoogleMapsIcon className="h-4 w-4 shrink-0" monochrome />
                     <span>{currentSlide.primaryCta}</span>
@@ -112,7 +139,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                     href={whatsappHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0071E3] py-2 pl-4 pr-2 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98]"
+                    className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] py-1.5 pl-3.5 pr-1.5 text-[13.5px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98] sm:gap-2.5 sm:py-2 sm:pl-4 sm:pr-2 sm:text-[14px]"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
                     <span>{currentSlide.primaryCta}</span>
@@ -125,7 +152,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 <button
                   type="button"
                   onClick={() => handleSecondaryAction(currentSlide)}
-                  className="group inline-flex cursor-pointer items-center gap-1 text-[15px] font-medium text-[#2997FF] transition-opacity hover:opacity-80"
+                  className="group inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[14px] font-medium text-[#2997FF] transition-opacity hover:opacity-80 sm:text-[15px]"
                 >
                   <span>{currentSlide.secondaryCta}</span>
                   <ChevronRight
@@ -165,7 +192,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
         <div
           role="tablist"
           aria-label="Seleccionar destaque principal"
-          className="flex items-center gap-2.5 rounded-full px-4 py-2.5"
+          className="flex items-center gap-1 rounded-full px-3 py-1"
           style={{ backgroundColor: 'var(--bg-pill)' }}
         >
           {HERO_SLIDES.map((slide, idx) => {
@@ -178,17 +205,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 aria-selected={active}
                 aria-label={slide.tabLabel}
                 onClick={() => setActiveIndex(idx)}
-                className={`relative h-2 cursor-pointer overflow-hidden rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  active ? 'w-11' : 'w-2 opacity-45 hover:opacity-80'
-                }`}
-                style={{ backgroundColor: 'var(--ink-primary)' }}
+                className="flex cursor-pointer items-center justify-center px-1 py-2.5 focus:outline-none"
               >
-                {active && isPlaying && (
-                  <span
-                    key={`${activeIndex}-play`}
-                    className="hero-progress-bar absolute inset-0 rounded-full bg-[#A855F7]"
-                  />
-                )}
+                <span
+                  className={`relative block h-2 overflow-hidden rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    active ? 'w-10' : 'w-2 opacity-45 hover:opacity-80'
+                  }`}
+                  style={{ backgroundColor: 'var(--ink-primary)' }}
+                >
+                  {active && isPlaying && (
+                    <span
+                      key={`${activeIndex}-play`}
+                      className="hero-progress-bar absolute inset-0 rounded-full bg-[#A855F7]"
+                    />
+                  )}
+                </span>
               </button>
             );
           })}

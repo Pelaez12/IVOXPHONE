@@ -89,6 +89,7 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
                         src={card.image}
                         alt={card.headline}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
                       />
                       <div
@@ -112,6 +113,7 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
                       src={card.image}
                       alt={card.headline}
                       loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
                     />
 
@@ -168,32 +170,37 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
           })}
         </div>
 
-        {/* Exact Apple Frame 07 Bottom-Right Carousel Prev/Next Controls */}
-        <div className="mt-8 flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={() => scrollByCards(-1)}
-            aria-label="Tarjeta anterior de Descubre IVOX"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
-            style={{
-              backgroundColor: 'var(--bg-pill)',
-              color: 'var(--ink-primary)',
-            }}
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByCards(1)}
-            aria-label="Siguiente tarjeta de Descubre IVOX"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
-            style={{
-              backgroundColor: 'var(--bg-pill)',
-              color: 'var(--ink-primary)',
-            }}
-          >
-            <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
-          </button>
+        {/* Exact Apple Frame 07 Carousel Prev/Next Controls (left-aligned on mobile so floating WhatsApp never overlaps) */}
+        <div className="mt-8 flex items-center justify-between gap-3 sm:justify-end">
+          <div className="flex items-center gap-2.5 sm:order-2">
+            <button
+              type="button"
+              onClick={() => scrollByCards(-1)}
+              aria-label="Tarjeta anterior de Descubre IVOX"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              style={{
+                backgroundColor: 'var(--bg-pill)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCards(1)}
+              aria-label="Siguiente tarjeta de Descubre IVOX"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              style={{
+                backgroundColor: 'var(--bg-pill)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
+            </button>
+          </div>
+          <span className="pr-14 text-[12px] font-medium sm:hidden" style={{ color: 'var(--ink-muted)' }}>
+            Desliza para explorar →
+          </span>
         </div>
       </div>
     </section>

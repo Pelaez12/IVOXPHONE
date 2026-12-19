@@ -46,6 +46,10 @@ export const App: React.FC = () => {
     } else {
       root.classList.remove('dark');
     }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+    }
   }, [isDark]);
 
   const handleSelectChapter = (item: ChapterItem) => {
@@ -152,16 +156,18 @@ export const App: React.FC = () => {
           />
         )}
 
-        {/* Quick one-thumb WhatsApp button on mobile viewports */}
-        <a
-          href={buildWhatsappUrl({ model: 'consulta desde celular' })}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Cotizar por WhatsApp"
-          className="fixed right-4 bottom-5 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#15803D] text-white shadow-[0_10px_28px_rgba(21,128,61,0.42)] ring-2 ring-white/80 transition-transform duration-300 active:scale-95 md:hidden"
-        >
-          <WhatsAppIcon className="h-6.5 w-6.5" monochrome />
-        </a>
+        {/* Quick one-thumb WhatsApp button on mobile viewports (hidden when any modal is open) */}
+        {!activeModelModal && !activeDiscoverModal && !compareOpen && !quoteContext && (
+          <a
+            href={buildWhatsappUrl({ model: 'consulta desde celular' })}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Cotizar por WhatsApp"
+            className="fixed right-4 bottom-5 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#15803D] text-white shadow-[0_10px_28px_rgba(21,128,61,0.42)] ring-2 ring-white/80 transition-transform duration-300 active:scale-95 md:hidden"
+          >
+            <WhatsAppIcon className="h-6.5 w-6.5" monochrome />
+          </a>
+        )}
       </div>
     </>
   );

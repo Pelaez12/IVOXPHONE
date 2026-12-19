@@ -156,7 +156,7 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
           ref={scrollerRef}
           className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
         >
-          {visibleModels.map((model) => {
+          {visibleModels.map((model, modelIdx) => {
             const finishIndex = selectedFinishes[model.id] ?? 0;
             const activeFinish = model.finishes[finishIndex] ?? model.finishes[0];
 
@@ -226,25 +226,20 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                   }`}
                   style={{ backgroundColor: activeFinish.isDarkCard ? '#000000' : '#FFFFFF' }}
                 >
-                  {model.finishes.map((fin, fIdx) => (
-                    <img
-                      key={fin.name}
-                      src={fin.image}
-                      alt={`${model.name} en acabado ${fin.name}`}
-                      loading={fIdx === 0 ? 'eager' : 'lazy'}
-                      className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] ${
-                        fIdx === finishIndex
-                          ? 'scale-100 opacity-100'
-                          : 'pointer-events-none scale-[1.02] opacity-0'
-                      }`}
-                    />
-                  ))}
+                  <img
+                    key={activeFinish.image}
+                    src={activeFinish.image}
+                    alt={`${model.name} en acabado ${activeFinish.name}`}
+                    loading={modelIdx < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+                  />
                 </button>
 
-                {/* Color Swatch Dots */}
-                <div className="mt-4 flex flex-col items-center sm:mt-5">
+                {/* Color Swatch Dots (generous 32px mobile tap target around each crisp 16px dot) */}
+                <div className="mt-3 flex flex-col items-center sm:mt-4">
                   <div
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-0.5 sm:gap-1"
                     role="radiogroup"
                     aria-label={`Acabados de ${model.name}`}
                   >
@@ -261,21 +256,25 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
                           onClick={() =>
                             setSelectedFinishes((prev) => ({ ...prev, [model.id]: idx }))
                           }
-                          className={`h-3.5 w-3.5 cursor-pointer rounded-full transition-transform duration-300 ${
-                            selected
-                              ? 'scale-110 ring-2 ring-[#A855F7] ring-offset-2'
-                              : 'opacity-85 hover:scale-110 hover:opacity-100'
-                          }`}
-                          style={{
-                            backgroundColor: finish.hex,
-                            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.22)',
-                          }}
-                        />
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]"
+                        >
+                          <span
+                            className={`block h-4 w-4 rounded-full transition-transform duration-300 ${
+                              selected
+                                ? 'scale-110 ring-2 ring-[#A855F7] ring-offset-2'
+                                : 'opacity-85 hover:scale-110 hover:opacity-100'
+                            }`}
+                            style={{
+                              backgroundColor: finish.hex,
+                              boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.22)',
+                            }}
+                          />
+                        </button>
                       );
                     })}
                   </div>
                   <span
-                    className="mt-2 text-[11px] font-medium"
+                    className="mt-0.5 text-[11px] font-medium"
                     style={{ color: 'var(--ink-muted)' }}
                   >
                     {activeFinish.name}
@@ -406,31 +405,36 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
           })}
         </div>
 
-        <div className="mt-8 flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={() => scrollByCards(-1)}
-            aria-label="Modelo anterior de la familia"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
-            style={{
-              backgroundColor: 'var(--bg-pill)',
-              color: 'var(--ink-primary)',
-            }}
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByCards(1)}
-            aria-label="Siguiente modelo de la familia"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
-            style={{
-              backgroundColor: 'var(--bg-pill)',
-              color: 'var(--ink-primary)',
-            }}
-          >
-            <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
-          </button>
+        <div className="mt-8 flex items-center justify-between gap-3 sm:justify-end">
+          <div className="flex items-center gap-2.5 sm:order-2">
+            <button
+              type="button"
+              onClick={() => scrollByCards(-1)}
+              aria-label="Modelo anterior de la familia"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              style={{
+                backgroundColor: 'var(--bg-pill)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCards(1)}
+              aria-label="Siguiente modelo de la familia"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              style={{
+                backgroundColor: 'var(--bg-pill)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
+            </button>
+          </div>
+          <span className="pr-14 text-[12px] font-medium sm:hidden" style={{ color: 'var(--ink-muted)' }}>
+            Desliza para ver más →
+          </span>
         </div>
       </div>
     </section>

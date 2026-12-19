@@ -46,7 +46,7 @@ const ModalShell: React.FC<ModalShellProps> = ({
       aria-modal="true"
     >
       <div
-        className={`animate-apple-modal relative max-h-[90dvh] w-full overflow-y-auto rounded-[28px] p-6 sm:p-9 ${maxWidthClass}`}
+        className={`animate-apple-modal relative max-h-[90dvh] w-full overflow-y-auto rounded-[28px] p-5 sm:p-9 ${maxWidthClass}`}
         style={{
           backgroundColor: 'var(--bg-card-elevated)',
           color: 'var(--ink-primary)',
@@ -54,18 +54,20 @@ const ModalShell: React.FC<ModalShellProps> = ({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Cerrar ventana"
-          className="sticky float-right right-0 top-0 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-transform duration-300 hover:scale-105"
-          style={{
-            backgroundColor: 'var(--bg-pill)',
-            color: 'var(--ink-primary)',
-          }}
-        >
-          <X className="h-4 w-4" strokeWidth={2} />
-        </button>
+        <div className="pointer-events-none sticky top-0 z-20 -mb-9 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar ventana"
+            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-sm backdrop-blur-md transition-transform duration-300 hover:scale-105 active:scale-95"
+            style={{
+              backgroundColor: 'var(--bg-pill)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <X className="h-4 w-4" strokeWidth={2} />
+          </button>
+        </div>
         {children}
       </div>
     </div>
@@ -100,30 +102,27 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
 
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[820px]">
-      <div className="grid grid-cols-1 gap-7 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-7">
         <div className="md:col-span-5">
           <div
-            className="relative aspect-[3/4] overflow-hidden rounded-[22px] ring-1 ring-black/8 dark:ring-white/10"
+            className="relative mx-auto aspect-[3/3.4] w-full max-w-[240px] overflow-hidden rounded-[22px] ring-1 ring-black/8 dark:ring-white/10 sm:max-w-none sm:aspect-[3/4]"
             style={{ backgroundColor: selectedFinish.isDarkCard ? '#000000' : '#FFFFFF' }}
           >
-            {model.finishes.map((f) => (
-              <img
-                key={f.name}
-                src={f.image}
-                alt={`${model.name} en acabado ${f.name}`}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                  selectedFinish.name === f.name ? 'opacity-100' : 'pointer-events-none opacity-0'
-                }`}
-              />
-            ))}
+            <img
+              key={selectedFinish.image}
+              src={selectedFinish.image}
+              alt={`${model.name} en acabado ${selectedFinish.name}`}
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
           </div>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <div className="mt-3.5 flex flex-wrap justify-center gap-1.5 sm:gap-2">
             {model.finishes.map((f) => (
               <button
                 key={f.name}
                 type="button"
                 onClick={() => setSelectedFinish(f)}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-all ${
                   selectedFinish.name === f.name ? 'ring-1 ring-[#A855F7]' : 'opacity-75'
                 }`}
                 style={{ backgroundColor: 'var(--bg-band)', color: 'var(--ink-primary)' }}
@@ -370,17 +369,23 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
 
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[960px]">
-      <span className="text-[11px] font-semibold tracking-[0.16em] text-[#A855F7] uppercase">
-        Comparador IVOX PHONE · Series 13 a 18 Pro Max
-      </span>
-      <h3 className="mt-1.5 font-display text-[28px] font-bold tracking-[-0.03em] sm:text-[34px]">
-        Compara los modelos de iPhone.
-      </h3>
-      <p className="mt-1 text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
-        Elige hasta 3 modelos de nuestro catálogo real para decidir cuál se ajusta mejor a tu presupuesto.
+      <div className="pr-11">
+        <span className="text-[11px] font-semibold tracking-[0.14em] text-[#A855F7] uppercase">
+          Comparador IVOX PHONE · Series 13 a 18 Pro Max
+        </span>
+        <h3 className="mt-1.5 font-display text-[26px] font-bold leading-tight tracking-[-0.03em] sm:text-[34px]">
+          Compara los modelos de iPhone.
+        </h3>
+        <p className="mt-1 text-[14px] sm:text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
+          Elige hasta 3 modelos de nuestro catálogo real para comparar lado a lado.
+        </p>
+      </div>
+
+      <p className="mt-4 text-[11.5px] font-medium sm:hidden" style={{ color: 'var(--ink-muted)' }}>
+        Desliza horizontalmente para comparar los 3 modelos →
       </p>
 
-      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="no-scrollbar mt-3 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 sm:mt-7 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
         {selectedModels.map((m, slotIdx) => {
           const baseVariant = m.variants[0];
           const href = buildWhatsappUrl({
@@ -397,7 +402,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
           return (
             <div
               key={`${slotIdx}-${m.id}`}
-              className="flex flex-col rounded-[22px] p-4"
+              className="flex w-[256px] shrink-0 snap-start flex-col rounded-[22px] p-4 sm:w-auto"
               style={{
                 backgroundColor: 'var(--bg-band)',
                 boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
@@ -407,7 +412,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
                 aria-label={`Modelo columna ${slotIdx + 1}`}
                 value={m.id}
                 onChange={(e) => updateSlot(slotIdx as 0 | 1 | 2, e.target.value)}
-                className="w-full cursor-pointer rounded-xl px-3 py-2 text-[13.5px] font-semibold focus:outline-none"
+                className="w-full cursor-pointer rounded-xl px-3 py-2 text-[16px] font-semibold focus:outline-none sm:text-[13.5px]"
                 style={{
                   backgroundColor: 'var(--bg-card-elevated)',
                   color: 'var(--ink-primary)',
@@ -555,16 +560,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
 
   return (
     <ModalShell onClose={onClose} maxWidthClass="max-w-[580px]">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/12 px-3 py-1 text-[11px] font-semibold text-[#1EBE5B]">
-        <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-        WhatsApp Oficial · {BRAND_CONFIG.productionFields.whatsappDisplay}
-      </span>
-      <h3 className="mt-2.5 font-display text-[26px] font-bold tracking-[-0.03em] sm:text-[30px]">
-        Cotiza tu próximo iPhone.
-      </h3>
-      <p className="mt-1.5 text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
-        Envíanos tu consulta directa con modelo, versión y precio del catálogo para confirmar stock y recojo en Galería Center, Jesús María.
-      </p>
+      <div className="pr-11">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/12 px-3 py-1 text-[11px] font-semibold text-[#1EBE5B]">
+          <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+          WhatsApp Oficial · {BRAND_CONFIG.productionFields.whatsappDisplay}
+        </span>
+        <h3 className="mt-2.5 font-display text-[25px] font-bold leading-tight tracking-[-0.03em] sm:text-[30px]">
+          Cotiza tu próximo iPhone.
+        </h3>
+        <p className="mt-1.5 text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
+          Envíanos tu consulta directa con modelo, versión y precio del catálogo para confirmar stock y recojo en Galería Center, Jesús María.
+        </p>
+      </div>
 
       <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         <label className="block sm:col-span-2">
@@ -574,7 +581,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           <select
             value={selectedModelId}
             onChange={(e) => handleModelChange(e.target.value)}
-            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
+            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[16px] font-medium focus:outline-none sm:text-[13.5px]"
             style={{
               backgroundColor: 'var(--bg-band)',
               color: 'var(--ink-primary)',
@@ -597,7 +604,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           <select
             value={variantObj.id}
             onChange={(e) => setSelectedVariantId(e.target.value)}
-            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
+            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[16px] font-medium focus:outline-none sm:text-[13.5px]"
             style={{
               backgroundColor: 'var(--bg-band)',
               color: 'var(--ink-primary)',
@@ -619,7 +626,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           <select
             value={finish}
             onChange={(e) => setFinish(e.target.value)}
-            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium focus:outline-none"
+            className="mt-1 w-full rounded-xl px-3.5 py-2.5 text-[16px] font-medium focus:outline-none sm:text-[13.5px]"
             style={{
               backgroundColor: 'var(--bg-band)',
               color: 'var(--ink-primary)',
