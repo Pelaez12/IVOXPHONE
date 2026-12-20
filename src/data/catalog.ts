@@ -212,7 +212,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     tabLabel: 'Tienda Física',
     modelName: 'IVOX PHONE',
     headline: 'Pruébalo en persona en Galería Center.',
-    badgeText: 'Jr. Mariscal Luzuriaga 355, Jesús María · Reserva con 50%',
+    badgeText: 'Stand 117 · Jr. Mariscal Luzuriaga 355, Jesús María · Reserva con 50%',
     primaryCta: 'Cómo llegar',
     secondaryCta: 'Ver catálogo',
     image: '/images/store/portada_03_minimalista_lujo.jpg',
@@ -1055,7 +1055,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
     theme: 'dark',
     modalTitle: 'Sabes exactamente dónde encontrarnos antes y después de tu compra',
     modalLead:
-      'No somos una cuenta anónima que desaparece tras venderte. Atendemos presencialmente en Galería Center, Jesús María, Lima.',
+      'No somos una cuenta anónima que desaparece tras venderte. Atendemos presencialmente en Galería Center (Stand 117), Jesús María, Lima.',
     bullets: [
       {
         title: 'Garantía real con rostro y dirección',
@@ -1067,7 +1067,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
       },
       {
         title: 'Ubicación céntrica y segura',
-        desc: 'Jr. Mariscal Luzuriaga 355, a solo 1 cuadra de Metro de Garzón y cruce con Av. Arnaldo Márquez.',
+        desc: 'Stand 117 · Jr. Mariscal Luzuriaga 355, a solo 1 cuadra de Metro de Garzón y cruce con Av. Arnaldo Márquez.',
       },
     ],
   },
@@ -1104,7 +1104,7 @@ export const SAFE_PURCHASE_STEPS: AccordionStep[] = [
     title: 'Revisión en vivo en mostrador',
     description:
       'Antes de cancelar el 50% restante, revisamos contigo el equipo en persona: consulta oficial de IMEI en lista blanca OSIPTEL, número de serie en Apple, salud de batería, cámaras, Face ID, True Tone y prueba real con tu chip.',
-    caption: 'Galería Center · Tienda física real',
+    caption: 'Galería Center · Stand 117',
     captionSub: 'Jr. Mariscal Luzuriaga 355, Jesús María',
     image: '/images/store/fachada_galeria_center_real.jpg',
     layout: 'landscape-fill',
@@ -1113,7 +1113,7 @@ export const SAFE_PURCHASE_STEPS: AccordionStep[] = [
     id: 'step-gallery',
     title: 'Entrega inmediata en Galería Center',
     description:
-      'Reserva tu equipo con solo el 50% de adelanto y ven a recogerlo en Galería Center, Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072. Cancelas el saldo al probarlo y sales con tus accesorios de regalo.',
+      'Reserva tu equipo con solo el 50% de adelanto y ven a recogerlo en Galería Center (Stand 117), Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072. Cancelas el saldo al probarlo y sales con tus accesorios de regalo.',
     caption: 'Entrega presencial en tienda',
     captionSub: '100% originales con accesorios de regalo incluidos',
     image: '/images/studio/handover-galeria-center.jpg',

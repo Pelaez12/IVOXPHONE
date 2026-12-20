@@ -569,7 +569,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           Cotiza tu próximo iPhone.
         </h3>
         <p className="mt-1.5 text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
-          Envíanos tu consulta directa con modelo, versión y precio del catálogo para confirmar stock y recojo en Galería Center, Jesús María.
+          Envíanos tu consulta directa con modelo, versión y precio del catálogo para confirmar stock y recojo en Galería Center (Stand 117), Jesús María.
         </p>
       </div>
 

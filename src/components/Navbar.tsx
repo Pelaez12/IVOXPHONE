@@ -145,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="#ubicacion"
             className="font-semibold text-[#A855F7] underline-offset-4 hover:underline"
           >
-            Galería Center, Jesús María
+            Galería Center (Stand 117), Jesús María
           </a>
           .
         </p>
@@ -223,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </button>
           <p className="text-center text-xs" style={{ color: 'var(--ink-secondary)' }}>
-            Galería Center · Jr. Mariscal Luzuriaga 355, Jesús María
+            Galería Center · Stand 117 · Jr. Mariscal Luzuriaga 355, Jesús María
           </p>
         </div>
       </div>

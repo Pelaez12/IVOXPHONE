@@ -54,7 +54,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
   const currentMap = MAP_TABS[activeTab];
 
   const visitWhatsappUrl = buildWhatsappUrl({
-    model: 'visita a tienda en Galería Center',
+    model: 'visita a tienda en Galería Center (Stand 117)',
   });
 
   return (
@@ -174,7 +174,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                       className="font-display text-[22px] font-bold tracking-[-0.025em]"
                       style={{ color: 'var(--ink-primary)' }}
                     >
-                      {BRAND_CONFIG.location.gallery}
+                      {BRAND_CONFIG.location.gallery} · Stand 117
                     </h3>
                     <p className="text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
                       {BRAND_CONFIG.location.address}, {BRAND_CONFIG.location.district}
@@ -222,9 +222,9 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                     <Clock className="h-4 w-4 shrink-0 text-[#A855F7]" strokeWidth={1.7} />
                     <span>{BRAND_CONFIG.productionFields.hours}</span>
                   </div>
-                  <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
+                  <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-primary)' }}>
                     <GoogleMapsIcon className="h-4 w-4 shrink-0" />
-                    <span>{BRAND_CONFIG.productionFields.standNumber}</span>
+                    <span className="font-semibold">{BRAND_CONFIG.productionFields.standNumber}</span>
                   </div>
                 </div>
 
