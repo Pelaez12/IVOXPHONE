@@ -1,6 +1,6 @@
 # Portafolio Maestro de Meta Ads — IVOX PHONE (Facebook + Instagram + Web)
 
-> **Estado actual:** Infraestructura completa + **3 campañas y 3 conjuntos creados en BORRADOR (`DRAFT`)** en Meta Ads Manager (`$15 USD/día` total propuesto: `$7` WhatsApp + `$5` Web + `$3` Retargeting · `active_errors: []` · **`S/ 0` / `$0 USD` gastados**).  
+> **Estado actual:** Portafolio 100 % configurado en Meta Ads (`$0` gastados) + web en vivo con embudo de ventas y roadmap anual (`commit 80dd72f`). **9/9 anuncios de Diciembre sin error `#1885183`** (solo `1359188: Ningún método de pago`), **3 próximas campañas mensuales (Enero/Febrero/Marzo)** creadas en borrador y **Catálogo Meta (`927217533786157`)** conectado al Pixel.  
 > **Fecha de actualización:** 21 de diciembre de 2026  
 > **Marca:** IVOX PHONE (`IVOX`) · *"TU PRÓXIMO iPHONE"*  
 > **Web oficial:** `https://ivoxphone.comunidadfortaleza.com/`  
@@ -24,8 +24,8 @@
 | **Público FB (NUEVO)** | **`IVOX - Interactuaron FB 90d`** (`ENGAGEMENT`, `prefill: true`) | **`120256629684310191`** | **Creado hoy (se llena automáticamente)** |
 | **Público Web 30d (NUEVO)** | **`IVOX - Visitantes Web 30d`** (`WEBSITE`, `ALL_VISITORS`, Pixel `2239849850291774`, `prefill: true`) | **`120256629773520191`** | **Creado hoy (se llena automáticamente con el Pixel)** |
 | **Público Web Top 25% (NUEVO)** | **`IVOX - Alta Intención Web Top 25% 30d`** (`WEBSITE`, `TOP_TIME_SPENDERS`, Pixel `2239849850291774`, `prefill: true`) | **`120256629773540191`** | **Creado hoy (se llena automáticamente con el Pixel)** |
-| **Catálogo Meta** | Productos Series 13–18 Pro Max | *Pendiente de aprobación de nombre* | `0` catálogos (ver Sección 4, Anexo Catálogo) |
-| **Campañas / Conjuntos / Anuncios en BORRADOR** | 3 campañas CBO (`$15 USD/día` total) + 3 conjuntos + **9 anuncios en `DRAFT`** | Campañas: `120256629796310191`, `120256629796320191`, `120256629796340191` | **Todo montado en `DRAFT` (`$0` gastados) — ver nota `error_code 1885183` y método de pago antes de publicar** |
+| **Catálogo Meta (NUEVO)** | **`IVOX PHONE - Catálogo iPhones Perú`** (10 modelos reales `PEN`, `eligible`, conectado al Pixel `2239849850291774`) | **`927217533786157`** | **Activo y vinculado al Pixel** |
+| **Campañas / Conjuntos / Anuncios en BORRADOR** | **6 campañas CBO** (3 Diciembre + **Enero, Febrero, Marzo**) + 6 conjuntos + **9/9 anuncios sin `#1885183`** | Ver tabla inferior y `CALENDARIO_CAMPANAS_2027.md` | **Listos en `DRAFT` — Solo falta agregar método de pago y pulsar Publicar (`$0` gastado)** |
 
 > [!TIP]
 > **Infraestructura de tracking y públicos 100 % completada (`$0` gastado):** Términos de Públicos Personalizados aceptados, Pixel `2239849850291774` activo en vivo en `https://ivoxphone.comunidadfortaleza.com/` y los **4 públicos de retargeting** creados y llenándose automáticamente.
@@ -110,13 +110,18 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 - `V3` — `IVOX_Navidad_Reel1_v11_FINAL.mp4` (`50.84 s`, incluye edición IA OmniFlash en caja) → `video_id`: **`1174980405401406`**
 - `V4` — `IVOX_Navidad_Video4_Regalo_Navidad_FINAL.mp4` (`27.16 s`) → `video_id`: **`1713842210230461`**
 
-**IDs de los 9 anuncios creados en BORRADOR (`status: DRAFT`, `active_errors: 1885183`):**
-- **Campaña 1 (`120256629796310191` → Conjunto `120256629800640191`):** `C1-A1` `120256629840430191` · `C1-A2` `120256629844030191` · `C1-A3` `120256629844110191` · `C1-A4` `120256629844170191`
+**IDs de los 9 anuncios verificados en BORRADOR (`#1885183` ELIMINADO en 9/9 — solo `1359188: Ningún método de pago`):**
+- **Campaña 1 (`120256629796310191` → Conjunto `120256629800640191`):** `C1-A1` `120256629840430191` · `C1-A2` `120256629844030191` · `C1-A3` `120256629844110191` · `C1-A4` `120256629844170191` *(plantilla WhatsApp **`IVOX Navidad Bienvenida`** aplicada)*
 - **Campaña 2 (`120256629796320191` → Conjunto `120256629800840191`):** `C2-W1` `120256629840790191` · `C2-W2` `120256629844440191` · `C2-W3` `120256629845410191`
-- **Campaña 3 (`120256629796340191` → Conjunto `120256629800880191`):** `C3-R1` `120256629845860191` · `C3-R2` `120256629846140191`
+- **Campaña 3 (`120256629796340191` → Conjunto `120256629800880191`):** `C3-R1` `120256629845860191` · `C3-R2` `120256629846140191` *(plantilla WhatsApp **`IVOX Navidad Bienvenida`** aplicada)*
 
-> [!WARNING]
-> **Aviso al publicar desde borrador (`error_code 1885183`):** Los 9 anuncios quedaron guardados con sus videos, copies, titulares y UTMs, pero Meta marcó `AD_DRAFT_PUBLISHING (1885183)`: *"La publicación con contenido publicitario se creó con una app que se encuentra en modo de desarrollo"*. Si Meta Ads Manager no deja publicarlos directamente desde el borrador del conector, basta abrir cada anuncio en Ads Manager, re-seleccionar el video ya cargado de la biblioteca y pulsar **Publicar** (sin volver a subir archivos). Además, las mejoras por defecto de Advantage+ Creative quedaron activas: `inline_comment` (*Relevant comments*) y `enhance_cta` (*Enhance CTA*).
+**Próximas campañas mensuales creadas en BORRADOR (`DRAFT`):**
+- **`PROXIMA CAMPAÑA ENERO — IVOX_PE_Verano_Renovacion`** (`120256633579300191` → Conjunto `120256633583150191`, `$10 USD/día`, WhatsApp)
+- **`PROXIMA CAMPAÑA FEBRERO — IVOX_PE_SanValentin_Regalo`** (`120256633579430191` → Conjunto `120256633583310191`, `$10 USD/día`, WhatsApp)
+- **`PROXIMA CAMPAÑA MARZO — IVOX_PE_BackToClass_Web`** (`120256633579720191` → Conjunto `120256633583330191`, `$10 USD/día`, Web `LPV`)
+
+> [!TIP]
+> **9/9 anuncios limpios de `#1885183`:** Todos los videos ya fueron re-vinculados desde la biblioteca de la cuenta en Ads Manager y verificados vía API. El único aviso restante es `1359188: Ningún método de pago` hasta que se agregue una tarjeta en Facturación. Las mejoras por defecto de Advantage+ Creative activas son `inline_comment` (*Relevant comments*) y `enhance_cta` (*Enhance CTA*).
 
 > **Importante (`self_ai_disclosure`):** En `V3` (`IVOX_Navidad_Reel1_v11_FINAL.mp4`) se aplicó reemplazo visual con IA (OmniFlash) en la toma de la caja de iPhone 14 Pro. Confirmar antes de publicar si la dueña desea marcar `OPT_IN` en la divulgación de IA de Meta.
 
