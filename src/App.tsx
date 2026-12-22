@@ -4,6 +4,7 @@ import { SplashScreen } from './components/SplashScreen';
 import { Navbar } from './components/Navbar';
 import { ChapterNav } from './components/ChapterNav';
 import { HeroCarousel } from './components/HeroCarousel';
+import { CampaignFunnelSection } from './components/CampaignFunnelSection';
 import { FamilyLineup } from './components/FamilyLineup';
 import { DiscoverIvox } from './components/DiscoverIvox';
 import { EssentialsBento } from './components/EssentialsBento';
@@ -19,7 +20,11 @@ import {
 } from './components/Modals';
 import { buildWhatsappUrl } from './data/brandConfig';
 import {
+  getAttributionContext,
+  trackFilterChange,
   trackFindLocation,
+  trackHighIntentEngagement,
+  trackInitiateCheckout,
   trackViewModel,
   trackWhatsappContact,
 } from './lib/metaPixel';
@@ -62,6 +67,14 @@ export const App: React.FC = () => {
       trackViewModel(activeModelModal);
     }
   }, [activeModelModal]);
+
+  useEffect(() => {
+    getAttributionContext();
+    const timer = window.setTimeout(() => {
+      trackHighIntentEngagement();
+    }, 30000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handleTrackedLinkClick = (event: MouseEvent) => {
@@ -120,7 +133,22 @@ export const App: React.FC = () => {
   };
 
   const handleOpenQuote = (ctx?: QuoteContext) => {
+    trackInitiateCheckout({
+      modelName: ctx?.model,
+      price: ctx?.price,
+      source: 'quote_modal_open',
+    });
     setQuoteContext(ctx ?? {});
+  };
+
+  const handleFilterChange = (next: ConditionFilter) => {
+    setConditionFilter(next);
+    trackFilterChange('condition', next);
+  };
+
+  const handleSeriesChange = (next: SeriesFilter) => {
+    setSeriesFilter(next);
+    trackFilterChange('series', next);
   };
 
   return (
@@ -139,11 +167,13 @@ export const App: React.FC = () => {
 
           <HeroCarousel onInspectModel={handleInspectModelById} />
 
+          <CampaignFunnelSection onOpenQuote={handleOpenQuote} />
+
           <FamilyLineup
             conditionFilter={conditionFilter}
             seriesFilter={seriesFilter}
-            onFilterChange={setConditionFilter}
-            onSeriesChange={setSeriesFilter}
+            onFilterChange={handleFilterChange}
+            onSeriesChange={handleSeriesChange}
             highlightedModelId={highlightedModelId}
             onInspectModel={setActiveModelModal}
             onOpenCompare={() => setCompareOpen(true)}

@@ -73,6 +73,19 @@ export interface WhatsappQuoteParams {
   sim?: string;
   finish?: string;
   price?: string;
+  campaignRef?: string;
+}
+
+function readSessionCampaignRef(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const raw = window.sessionStorage.getItem('ivox_attribution_v1');
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as { utm_campaign?: string; fbclid?: string };
+    return parsed.utm_campaign || (parsed.fbclid ? 'meta_ads_click' : undefined);
+  } catch {
+    return undefined;
+  }
 }
 
 export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
@@ -102,6 +115,11 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
     parts.push('¿Me podrías confirmar precio de hoy, capacidades y stock disponible en Galería Center (Stand 117), Jesús María?');
   } else {
     parts.push('¿Tienen stock disponible para recojo en Galería Center (Stand 117), Jesús María?');
+  }
+
+  const ref = params.campaignRef || readSessionCampaignRef();
+  if (ref) {
+    parts.push(`[Campaña: ${ref}]`);
   }
   return parts.join(' ');
 }

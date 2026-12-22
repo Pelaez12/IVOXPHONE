@@ -11,6 +11,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Campañas', href: '#campanas' },
   { label: 'Familia iPhone', href: '#familia' },
   { label: 'Por qué IVOX', href: '#descubre' },
   { label: 'Regalos', href: '#accesorios' },

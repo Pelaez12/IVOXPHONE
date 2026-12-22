@@ -32,5 +32,8 @@ npm run preview
 
 ## Estructura de configuración
 
-- `src/data/brandConfig.ts`: WhatsApp oficial (`+51 936 148 252`), Google Maps embed y enlaces de redes.
-- `src/data/catalog.ts`: Catálogo oficial de 12 modelos, variantes de precio y fotografías seleccionadas.
+- `src/data/brandConfig.ts`: WhatsApp oficial (`+51 936 148 252`), Google Maps embed, enlaces de redes y atribución automática `[Campaña: ...]` en mensajes.
+- `src/data/catalog.ts`: Catálogo oficial de modelos, variantes de precio y fotografías seleccionadas.
+- `src/lib/metaPixel.ts`: Integración completa del **Meta Web Pixel (`2239849850291774`)** con atribución UTM persistente y eventos del embudo (`PageView`, `Search`, `ViewContent`, `InitiateCheckout`, `Lead`, `Contact`, `FindLocation`, `HighIntentEngaged`).
+- `src/components/CampaignFunnelSection.tsx`: Embudo de compra en 3 clics + bloque destacado **`CAMPAÑA ACTIVA · DICIEMBRE`** + tarjetas grandes **`PRÓXIMA CAMPAÑA ENERO`**, **`PRÓXIMA CAMPAÑA FEBRERO`** y **`PRÓXIMA CAMPAÑA MARZO`**.
+- `docs/meta-ads/`: Portafolio maestro de Meta Ads y calendario anual (`CALENDARIO_CAMPANAS_2027.md`, `PORTAFOLIO_META_ADS.md`) con IDs oficiales de campañas, conjuntos, catálogo y públicos personalizados.
