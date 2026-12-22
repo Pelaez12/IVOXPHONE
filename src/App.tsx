@@ -19,6 +19,11 @@ import {
 } from './components/Modals';
 import { buildWhatsappUrl } from './data/brandConfig';
 import {
+  trackFindLocation,
+  trackViewModel,
+  trackWhatsappContact,
+} from './lib/metaPixel';
+import {
   ChapterItem,
   ConditionFilter,
   DiscoverCard,
@@ -51,6 +56,36 @@ export const App: React.FC = () => {
       themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
     }
   }, [isDark]);
+
+  useEffect(() => {
+    if (activeModelModal) {
+      trackViewModel(activeModelModal);
+    }
+  }, [activeModelModal]);
+
+  useEffect(() => {
+    const handleTrackedLinkClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement | null)?.closest(
+        'a[href]'
+      ) as HTMLAnchorElement | null;
+      if (!anchor || anchor.dataset.pixelHandled === 'true') {
+        return;
+      }
+      const href = anchor.getAttribute('href') || '';
+      if (href.includes('wa.me/') || href.includes('api.whatsapp.com')) {
+        const label =
+          anchor.textContent?.trim() ||
+          anchor.getAttribute('aria-label') ||
+          'WhatsApp IVOX PHONE';
+        trackWhatsappContact('whatsapp_direct', label);
+      } else if (href.includes('google.com/maps')) {
+        trackFindLocation('google_maps');
+      }
+    };
+
+    document.addEventListener('click', handleTrackedLinkClick);
+    return () => document.removeEventListener('click', handleTrackedLinkClick);
+  }, []);
 
   const handleSelectChapter = (item: ChapterItem) => {
     if (item.action === 'open-compare') {

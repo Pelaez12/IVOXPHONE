@@ -13,6 +13,7 @@ import {
   buildWhatsappUrl,
 } from '../data/brandConfig';
 import { DiscoverCard, IPHONE_MODELS, IphoneModel } from '../data/catalog';
+import { trackQuoteLead } from '../lib/metaPixel';
 import { WhatsAppIcon } from './BrandIcons';
 
 interface ModalShellProps {
@@ -255,6 +256,16 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
               href={quoteHref}
               target="_blank"
               rel="noreferrer"
+              data-pixel-handled="true"
+              onClick={() =>
+                trackQuoteLead({
+                  modelId: activeVariant.id,
+                  modelName: model.name,
+                  variantLabel: activeVariant.label,
+                  price: activeVariant.price,
+                  source: 'model_spec_modal',
+                })
+              }
               className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] py-2.5 pl-5 pr-2.5 text-[14px] font-semibold text-white transition-all hover:bg-[#9333EA]"
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
@@ -481,6 +492,16 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
+                data-pixel-handled="true"
+                onClick={() =>
+                  trackQuoteLead({
+                    modelId: baseVariant.id,
+                    modelName: m.name,
+                    variantLabel: baseVariant.label,
+                    price: baseVariant.price,
+                    source: 'compare_modal',
+                  })
+                }
                 className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#A855F7] py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#9333EA]"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" monochrome />
@@ -664,6 +685,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
           href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          data-pixel-handled="true"
+          onClick={() =>
+            trackQuoteLead({
+              modelId: variantObj.id,
+              modelName: modelObj.name,
+              variantLabel: variantObj.label,
+              price: variantObj.price,
+              source: 'quote_modal',
+            })
+          }
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#166534]"
         >
           <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
