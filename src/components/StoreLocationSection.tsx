@@ -54,7 +54,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
   const currentMap = MAP_TABS[activeTab];
 
   const visitWhatsappUrl = buildWhatsappUrl({
-    model: 'visita a tienda en Galería Center (Stand 117)',
+    model: 'visita a tienda en Galería Center (Stand 125)',
   });
 
   return (
@@ -174,7 +174,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                       className="font-display text-[22px] font-bold tracking-[-0.025em]"
                       style={{ color: 'var(--ink-primary)' }}
                     >
-                      {BRAND_CONFIG.location.gallery} · Stand 117
+                      {BRAND_CONFIG.location.gallery} · Stand 125
                     </h3>
                     <p className="text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
                       {BRAND_CONFIG.location.address}, {BRAND_CONFIG.location.district}

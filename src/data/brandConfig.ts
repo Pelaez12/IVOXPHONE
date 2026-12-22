@@ -40,7 +40,7 @@ export const BRAND_CONFIG: BrandConfig = {
     city: 'Lima',
     postalCode: '15072',
     country: 'Perú',
-    fullAddress: 'Galería Center, Stand 117 · Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072',
+    fullAddress: 'Galería Center, Stand 125 · Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Jr.+Mariscal+Luzuriaga+355,+Lima+15072/@-12.0747624,-77.0500902,20z',
     googleMapsEmbedUrl:
@@ -62,7 +62,7 @@ export const BRAND_CONFIG: BrandConfig = {
     whatsappE164: '51936148252',
     isWhatsappPlaceholder: false,
     hours: 'Lunes a Sábado · Confirmar horario en tienda',
-    standNumber: 'Stand 117 · Galería Center',
+    standNumber: 'Stand 125 · Galería Center',
   },
 };
 
@@ -112,9 +112,9 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
   }
 
   if (isPriceInquiry) {
-    parts.push('¿Me podrías confirmar precio de hoy, capacidades y stock disponible en Galería Center (Stand 117), Jesús María?');
+    parts.push('¿Me podrías confirmar precio de hoy, capacidades y stock disponible en Galería Center (Stand 125), Jesús María?');
   } else {
-    parts.push('¿Tienen stock disponible para recojo en Galería Center (Stand 117), Jesús María?');
+    parts.push('¿Tienen stock disponible para recojo en Galería Center (Stand 125), Jesús María?');
   }
 
   const ref = params.campaignRef || readSessionCampaignRef();

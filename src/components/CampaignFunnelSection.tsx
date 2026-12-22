@@ -51,7 +51,7 @@ const UPCOMING_CAMPAIGNS: UpcomingCampaign[] = [
     highlights: [
       'Presentación en bolsa negra mate oficial IVOX',
       'Colores destacados en Sellados y Open Box',
-      'Garantía directa en Galería Center Stand 117',
+      'Garantía directa en Galería Center Stand 125',
     ],
     ctaLabel: 'Pre-reservar Febrero por WhatsApp',
     campaignRef: 'PROXIMA CAMPAÑA FEBRERO',
@@ -192,7 +192,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
                   className="mt-1 font-display text-[17px] font-bold"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  12 pruebas en Stand 117
+                  12 pruebas en Stand 125
                 </p>
                 <p className="mt-0.5 text-[12.5px]" style={{ color: 'var(--ink-secondary)' }}>
                   Galería Center, Jesús María · Lista Blanca OSIPTEL
@@ -227,7 +227,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               <p className="mt-3 max-w-[620px] text-[15px] leading-relaxed text-white/80 sm:text-[16.5px]">
                 iPhones 100% originales Sellados y Open Box desde{' '}
                 <strong className="text-white">S/ 1,450</strong>, registrados en lista blanca OSIPTEL y con{' '}
-                <strong className="text-white">Pack de Regalo IVOX</strong> incluido. Entrega inmediata en Galería Center (Stand 117), Jesús María.
+                <strong className="text-white">Pack de Regalo IVOX</strong> incluido. Entrega inmediata en Galería Center (Stand 125), Jesús María.
               </p>
               <div className="mt-5 flex flex-wrap gap-3 text-[12.5px] text-white/85">
                 <span className="inline-flex items-center gap-1.5">

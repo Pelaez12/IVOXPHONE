@@ -143,7 +143,7 @@ export function trackWhatsappContact(source: string, contentName?: string): void
 
 export function trackFindLocation(source: string): void {
   trackEvent('track', 'FindLocation', {
-    content_name: 'Galería Center Stand 117, Jesús María',
+    content_name: 'Galería Center Stand 125, Jesús María',
     content_category: source,
   });
 }

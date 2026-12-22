@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
                     style={{ color: 'var(--ink-primary)' }}
                   >
                     <GoogleMapsIcon className="h-4 w-4 shrink-0" />
-                    <span>Google Maps · Galería Center (Stand 117)</span>
+                    <span>Google Maps · Galería Center (Stand 125)</span>
                   </a>
                 </li>
               </ul>
@@ -178,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({
               Los precios referenciales en soles (S/) mostrados en modelos seleccionados están sujetos a disponibilidad diaria de stock, capacidad de almacenamiento, condición (Sellado u Open Box) y tipo de cambio vigente en tienda.
             </li>
             <li>
-              El pack de accesorios de regalo (cubo de carga, cable, mica de vidrio templado y case protector) aplica según modelo y promoción vigente al momento de la compra presencial en Galería Center (Stand 117), Jesús María.
+              El pack de accesorios de regalo (cubo de carga, cable, mica de vidrio templado y case protector) aplica según modelo y promoción vigente al momento de la compra presencial en Galería Center (Stand 125), Jesús María.
             </li>
           </ol>
 

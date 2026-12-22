@@ -165,7 +165,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
 
             <div className="relative z-10 flex items-center justify-between px-6 pb-6 sm:px-12 sm:pb-7 lg:px-14">
               <div className="text-[12px] font-medium tracking-[0.01em] text-white/65">
-                Series 13 a 18 Pro Max · WhatsApp +51 936 148 252 · Galería Center, Stand 117
+                Series 13 a 18 Pro Max · WhatsApp +51 936 148 252 · Galería Center, Stand 125
               </div>
               <div className="hidden items-center gap-2 sm:flex">
                 {HERO_SLIDES.map((s, i) => (

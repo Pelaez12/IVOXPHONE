@@ -4,7 +4,7 @@
 > **Fecha de actualización:** 21 de diciembre de 2026  
 > **Marca:** IVOX PHONE (`IVOX`) · *"TU PRÓXIMO iPHONE"*  
 > **Web oficial:** `https://ivoxphone.comunidadfortaleza.com/`  
-> **Tienda física:** Galería Center (Stand 117), Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072, Perú  
+> **Tienda física:** Galería Center (Stand 125), Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072, Perú  
 > **WhatsApp Business:** `+51 936 148 252` · **Instagram:** `@ivoxphone_oficial` · **Facebook:** `IVOX PHONE`
 
 ---
@@ -68,7 +68,7 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 | `ViewContent` | Al abrir ficha de modelo en `ModelSpecModal` | `src/App.tsx` (`trackViewModel`, moneda `PEN`) | Retargeting de personas que miraron precios |
 | `Lead` | Al hacer clic en **"Cotizar aquí"** o **"Enviar por WhatsApp"** en modales | `src/components/Modals.tsx` (`ModelSpecModal`, `CompareModal`, `QuoteModal`, `data-pixel-handled="true"`) | Activar Campaña Web Fase B (`OUTCOME_LEADS`) |
 | `Contact` | Al hacer clic en enlaces directos a WhatsApp (`wa.me/` / `api.whatsapp.com`) | `src/App.tsx` (listener delegado en `document`, omite `data-pixel-handled="true"`) | Medir cuántos visitantes web escriben a WhatsApp |
-| `FindLocation` | Al hacer clic en enlaces a Google Maps (`google.com/maps`) | `src/App.tsx` (listener delegado en `document`) | Medir intención de visita presencial en Galería Center Stand 117 |
+| `FindLocation` | Al hacer clic en enlaces a Google Maps (`google.com/maps`) | `src/App.tsx` (listener delegado en `document`) | Medir intención de visita presencial en Galería Center Stand 125 |
 
 *(Todos los eventos se envían desde el código de la web de forma defensiva — no fallan si el navegador bloquea scripts — y evitan doble conteo entre `Lead` y `Contact`.)*
 
@@ -132,7 +132,7 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 - **Objetivo:** `OUTCOME_ENGAGEMENT` → Destino: **`WHATSAPP`** (`+51 936 148 252`) → Optimización: **`CONVERSATIONS`**
 - **Audiencia:** Advantage+ Audience · Lima Metropolitana + Callao (radio +25 km desde Jr. Mariscal Luzuriaga 355, Jesús María) · 18–45 años (ampliar a Perú si se activan envíos)
 - **Ubicaciones:** Advantage+ Placements (Facebook Feed, Reels y Stories + Instagram Feed, Reels y Stories)
-- **Mensaje de bienvenida WhatsApp:** *"¡Hola! 👋 Bienvenido a IVOX PHONE (Galería Center, Stand 117, Jesús María). ¿Qué modelo de iPhone estás buscando hoy?"*
+- **Mensaje de bienvenida WhatsApp:** *"¡Hola! 👋 Bienvenido a IVOX PHONE (Galería Center, Stand 125, Jesús María). ¿Qué modelo de iPhone estás buscando hoy?"*
 - **3 preguntas rápidas (*icebreakers*):**
   1. `Quiero cotizar un iPhone`
   2. `Ver precios Sellados y Open Box`
@@ -140,10 +140,10 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 
 | Anuncio | Video | Copy principal (listo para pegar) | Titular | CTA |
 |---|---|---|---|---|
-| **C1-A1** | `V3` (`Reel1_v11_FINAL.mp4`, 50.8 s) | *"¿No sabes qué iPhone elegir con tu presupuesto? 😂 En IVOX PHONE te ayudamos según lo que buscas: Sellados y Open Box 100% originales, registrados en lista blanca OSIPTEL y con Pack de Regalo incluido. Reserva con 50% y paga el resto al probarlo en vivo en Galería Center (Stand 117), Jesús María. Escríbenos 👇"* | `Elige tu iPhone según tu presupuesto` | `WHATSAPP_MESSAGE` |
+| **C1-A1** | `V3` (`Reel1_v11_FINAL.mp4`, 50.8 s) | *"¿No sabes qué iPhone elegir con tu presupuesto? 😂 En IVOX PHONE te ayudamos según lo que buscas: Sellados y Open Box 100% originales, registrados en lista blanca OSIPTEL y con Pack de Regalo incluido. Reserva con 50% y paga el resto al probarlo en vivo en Galería Center (Stand 125), Jesús María. Escríbenos 👇"* | `Elige tu iPhone según tu presupuesto` | `WHATSAPP_MESSAGE` |
 | **C1-A2** | `V2` (`Video2_Batalla_Grati_FINAL.mp4`, 41.4 s) | *"¿Juegos y batería o cámara brutal? 🥊 Antes de soltar tu grati, revisa qué iPhone te conviene de verdad. Todos incluyen 12 pruebas en vivo frente a ti, garantía real en tienda y lista blanca OSIPTEL. Consulta stock hoy por WhatsApp 👇"* | `Compara modelos y cotiza al toque` | `WHATSAPP_MESSAGE` |
-| **C1-A3** | `V1` (`Video1_AntiEstafa_FINAL.mp4`, 26.4 s) | *"No arriesgues tu plata pagando a desconocidos. 🛡️ En IVOX PHONE pruebas tu equipo en tienda física (Galería Center Stand 117, Jr. Mariscal Luzuriaga 355, Jesús María), verificamos lista blanca OSIPTEL y te llevas Pack de Regalo incluido. Escríbenos para separar el tuyo 👇"* | `Tienda física en Jesús María · OSIPTEL` | `WHATSAPP_MESSAGE` |
-| **C1-A4** | `V4` (`Video4_Regalo_Navidad_FINAL.mp4`, 27.2 s) | *"Regalo listo para sorprender sin complicarte. 🎁 iPhones Sellados y Open Box desde S/ 1,450 con Pack de Regalo IVOX incluido. Entrega inmediata en Galería Center (Stand 117), Jesús María. Sepáralo hoy por WhatsApp 👇"* | `iPhones desde S/ 1,450 · Regalo listo` | `WHATSAPP_MESSAGE` |
+| **C1-A3** | `V1` (`Video1_AntiEstafa_FINAL.mp4`, 26.4 s) | *"No arriesgues tu plata pagando a desconocidos. 🛡️ En IVOX PHONE pruebas tu equipo en tienda física (Galería Center Stand 125, Jr. Mariscal Luzuriaga 355, Jesús María), verificamos lista blanca OSIPTEL y te llevas Pack de Regalo incluido. Escríbenos para separar el tuyo 👇"* | `Tienda física en Jesús María · OSIPTEL` | `WHATSAPP_MESSAGE` |
+| **C1-A4** | `V4` (`Video4_Regalo_Navidad_FINAL.mp4`, 27.2 s) | *"Regalo listo para sorprender sin complicarte. 🎁 iPhones Sellados y Open Box desde S/ 1,450 con Pack de Regalo IVOX incluido. Entrega inmediata en Galería Center (Stand 125), Jesús María. Sepáralo hoy por WhatsApp 👇"* | `iPhones desde S/ 1,450 · Regalo listo` | `WHATSAPP_MESSAGE` |
 
 ---
 
@@ -159,9 +159,9 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 
 | Anuncio | Video | URL con UTM | Copy principal | Titular | CTA |
 |---|---|---|---|---|---|
-| **C2-W1** | `V1` (`Video1_AntiEstafa_FINAL.mp4`) | `https://ivoxphone.comunidadfortaleza.com/?utm_source=meta&utm_medium=paid&utm_campaign=ivox_web_catalogo&utm_content=v1_antiestafa#familia` | *"¿Cansado de preguntar precio por DM y que no te respondan? 🔍 Mira TODOS los iPhones (Series 13 a 18 Pro Max) con precios reales en soles, Sellados y Open Box, en nuestra web oficial. 12 pruebas en vivo y lista blanca OSIPTEL en Galería Center (Stand 117), Jesús María."* | `Ver precios reales Series 13–18 Pro Max` | `SHOP_NOW` |
+| **C2-W1** | `V1` (`Video1_AntiEstafa_FINAL.mp4`) | `https://ivoxphone.comunidadfortaleza.com/?utm_source=meta&utm_medium=paid&utm_campaign=ivox_web_catalogo&utm_content=v1_antiestafa#familia` | *"¿Cansado de preguntar precio por DM y que no te respondan? 🔍 Mira TODOS los iPhones (Series 13 a 18 Pro Max) con precios reales en soles, Sellados y Open Box, en nuestra web oficial. 12 pruebas en vivo y lista blanca OSIPTEL en Galería Center (Stand 125), Jesús María."* | `Ver precios reales Series 13–18 Pro Max` | `SHOP_NOW` |
 | **C2-W2** | `V3` (`Reel1_v11_FINAL.mp4`) | `https://ivoxphone.comunidadfortaleza.com/?utm_source=meta&utm_medium=paid&utm_campaign=ivox_web_catalogo&utm_content=v3_presupuesto#familia` | *"Desde iPhone 13 (S/ 1,450) hasta iPhone 18 Pro Max (S/ 5,900 Sellado). 💻 Compara versiones, capacidades (eSIM / Chip físico) y arma tu próximo iPhone con Pack de Regalo incluido en nuestra página oficial."* | `Compara iPhone por presupuesto en la web` | `LEARN_MORE` |
-| **C2-W3** | `V2` (`Video2_Batalla_Grati_FINAL.mp4`) | `https://ivoxphone.comunidadfortaleza.com/?utm_source=meta&utm_medium=paid&utm_campaign=ivox_web_catalogo&utm_content=v2_batalla#paso-a-paso` | *"¿No decides entre Open Box o Sellado? Entra a la web y mira nuestro paso a paso: 12 pruebas en vivo en tienda, migración asistida de datos y cómo llegar a Galería Center (Stand 117), Jesús María."* | `Revisa cómo probar y reservar tu iPhone` | `LEARN_MORE` |
+| **C2-W3** | `V2` (`Video2_Batalla_Grati_FINAL.mp4`) | `https://ivoxphone.comunidadfortaleza.com/?utm_source=meta&utm_medium=paid&utm_campaign=ivox_web_catalogo&utm_content=v2_batalla#paso-a-paso` | *"¿No decides entre Open Box o Sellado? Entra a la web y mira nuestro paso a paso: 12 pruebas en vivo en tienda, migración asistida de datos y cómo llegar a Galería Center (Stand 125), Jesús María."* | `Revisa cómo probar y reservar tu iPhone` | `LEARN_MORE` |
 
 ---
 
@@ -176,8 +176,8 @@ src="https://www.facebook.com/tr?id=2239849850291774&ev=PageView&noscript=1"
 
 | Anuncio | Destino | Video | Copy principal | Titular | CTA |
 |---|---|---|---|---|---|
-| **C3-R1** | WhatsApp `+51 936 148 252` | `V4` (`Video4_Regalo_Navidad_FINAL.mp4`) | *"¿Ya viste los modelos en nuestra web o Instagram? 👋 Reserva el tuyo con 50% y paga el resto al probarlo en vivo en Galería Center (Stand 117), Jesús María. Incluye lista blanca OSIPTEL y Pack de Regalo IVOX. ¿Te confirmamos stock hoy?"* | `Reserva con 50% y prueba en tienda` | `WHATSAPP_MESSAGE` |
-| **C3-R2** | Web (`#ubicacion`) | `V1` (`Video1_AntiEstafa_FINAL.mp4`) | *"Estamos a 1 cuadra de Metro de Garzón y cerca de la Parroquia San José. 📍 Mira cómo llegar a Galería Center (Stand 117), Jr. Mariscal Luzuriaga 355, Jesús María, y haz las 12 pruebas en vivo antes de llevarte tu iPhone."* | `Cómo llegar a Galería Center Stand 117` | `LEARN_MORE` |
+| **C3-R1** | WhatsApp `+51 936 148 252` | `V4` (`Video4_Regalo_Navidad_FINAL.mp4`) | *"¿Ya viste los modelos en nuestra web o Instagram? 👋 Reserva el tuyo con 50% y paga el resto al probarlo en vivo en Galería Center (Stand 125), Jesús María. Incluye lista blanca OSIPTEL y Pack de Regalo IVOX. ¿Te confirmamos stock hoy?"* | `Reserva con 50% y prueba en tienda` | `WHATSAPP_MESSAGE` |
+| **C3-R2** | Web (`#ubicacion`) | `V1` (`Video1_AntiEstafa_FINAL.mp4`) | *"Estamos a 1 cuadra de Metro de Garzón y cerca de la Parroquia San José. 📍 Mira cómo llegar a Galería Center (Stand 125), Jr. Mariscal Luzuriaga 355, Jesús María, y haz las 12 pruebas en vivo antes de llevarte tu iPhone."* | `Cómo llegar a Galería Center Stand 125` | `LEARN_MORE` |
 
 ---
 

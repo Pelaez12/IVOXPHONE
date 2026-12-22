@@ -3,7 +3,7 @@
 - **Actualizado:** 19 de diciembre de 2026
 - **Moneda:** Soles peruanos (`S/`)
 - **Cobertura:** 20 modelos oficiales de Apple (`Series 13 a 18 Pro Max`) · **52 variantes con precio confirmado**
-- **Tienda física:** Galería Center, Stand 117 — Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072
+- **Tienda física:** Galería Center, Stand 125 — Jr. Mariscal Luzuriaga 355, Jesús María, Lima 15072
 - **WhatsApp oficial:** `+51 936 148 252`
 - **Reserva:** 50% de adelanto para separar el equipo y 50% restante al revisarlo y recogerlo en tienda
 - **Nota:** Consultar colores y disponibilidad del día antes de confirmar pedido.

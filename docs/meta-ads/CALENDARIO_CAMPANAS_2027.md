@@ -34,7 +34,7 @@
 4. `InitiateCheckout` — Apertura del modal de cotización (`QuoteModal`).
 5. `Lead` — Clic en **"Cotizar aquí"**, **"Enviar por WhatsApp"** en modales, o botones de **`#campanas`** (*Activa Diciembre / Enero / Febrero / Marzo*).
 6. `Contact` — Clic directo en enlaces `wa.me/` / `api.whatsapp.com` fuera de modales.
-7. `FindLocation` — Clic en enlaces a Google Maps (`Galería Center Stand 117`).
+7. `FindLocation` — Clic en enlaces a Google Maps (`Galería Center Stand 125`).
 8. `HighIntentEngaged` *(evento personalizado)* — Permanencia ≥ 30 s en la landing.
 
 ## Esquema de atribución UTM → WhatsApp
