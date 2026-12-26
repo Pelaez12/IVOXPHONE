@@ -70,7 +70,8 @@ export const TikTokIcon: React.FC<IconProps> = ({ className = 'h-4 w-4', monochr
 
 /** Official Instagram rounded camera glyph (optional authentic gradient). */
 export const InstagramIcon: React.FC<IconProps> = ({ className = 'h-4 w-4', monochrome = false }) => {
-  const gradId = 'ig-brand-grad';
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const gradId = `ig-brand-grad-${uid}`;
   return (
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
       {!monochrome && (

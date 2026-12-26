@@ -257,7 +257,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               <a
                 href={activeWhatsappHref}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-pixel-handled="true"
                 onClick={() =>
                   trackCampaignInterest(
@@ -325,7 +325,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
                 <a
                   href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   data-pixel-handled="true"
                   onClick={() =>
                     trackCampaignInterest(campaign.id, campaign.headline)

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -18,36 +18,91 @@ import { WhatsAppIcon } from './BrandIcons';
 
 interface ModalShellProps {
   onClose: () => void;
+  titleId?: string;
   maxWidthClass?: string;
   children: React.ReactNode;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const ModalShell: React.FC<ModalShellProps> = ({
   onClose,
+  titleId,
   maxWidthClass = 'max-w-[680px]',
   children,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    closeBtnRef.current?.focus({ preventScroll: true });
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) {
+          e.preventDefault();
+          dialogRef.current.focus({ preventScroll: true });
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (e.shiftKey) {
+          if (!active || !dialogRef.current.contains(active) || active === first) {
+            e.preventDefault();
+            last.focus({ preventScroll: true });
+          }
+        } else if (!active || !dialogRef.current.contains(active) || active === last) {
+          e.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+      }
     };
+
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
+      if (previousFocus && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-3 backdrop-blur-md sm:items-center sm:p-6"
-      onClick={onClose}
+      className="fixed inset-0 z-50 isolate flex items-end justify-center p-3 sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
+      aria-labelledby={titleId}
     >
       <div
-        className={`animate-apple-modal relative max-h-[90dvh] w-full overflow-y-auto rounded-[28px] p-5 sm:p-9 ${maxWidthClass}`}
+        className="fixed inset-0 bg-black/65 backdrop-blur-md"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className={`animate-apple-modal relative z-10 max-h-[90dvh] w-full overflow-y-auto rounded-[28px] p-5 focus:outline-none sm:p-9 ${maxWidthClass}`}
         style={{
           backgroundColor: 'var(--bg-card-elevated)',
           color: 'var(--ink-primary)',
@@ -57,10 +112,11 @@ const ModalShell: React.FC<ModalShellProps> = ({
       >
         <div className="pointer-events-none sticky top-0 z-20 -mb-9 flex justify-end">
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-sm backdrop-blur-md transition-transform duration-300 hover:scale-105 active:scale-95"
+            className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-sm transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] active:scale-95"
             style={{
               backgroundColor: 'var(--bg-pill)',
               color: 'var(--ink-primary)',
@@ -101,8 +157,10 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
     price: activeVariant.price,
   });
 
+  const titleId = 'ivox-spec-modal-title';
+
   return (
-    <ModalShell onClose={onClose} maxWidthClass="max-w-[820px]">
+    <ModalShell onClose={onClose} maxWidthClass="max-w-[820px]" titleId={titleId}>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-7">
         <div className="md:col-span-5">
           <div
@@ -140,7 +198,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
             <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} />
             {model.series} · Lista Blanca OSIPTEL
           </span>
-          <h3 className="mt-2.5 font-display text-[30px] font-bold leading-tight tracking-[-0.03em]">
+          <h3 id={titleId} className="mt-2.5 font-display text-[30px] font-bold leading-tight tracking-[-0.03em]">
             {model.name}
           </h3>
           <p className="mt-1.5 text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
@@ -188,7 +246,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
                           : v.condition}
                       </p>
                     </div>
-                    <span className="font-display text-[15px] font-bold text-[#A855F7]">
+                    <span className="font-display text-[15px] font-bold tabular-nums text-[#A855F7]">
                       {v.price}
                     </span>
                   </button>
@@ -247,7 +305,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
           {/* Price + Direct WhatsApp CTA */}
           <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-display text-[24px] font-bold">{activeVariant.price}</p>
+              <p className="font-display text-[24px] font-bold tabular-nums">{activeVariant.price}</p>
               <p className="text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
                 WhatsApp directo: {BRAND_CONFIG.productionFields.whatsappDisplay}
               </p>
@@ -255,7 +313,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
             <a
               href={quoteHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               data-pixel-handled="true"
               onClick={() =>
                 trackQuoteLead({
@@ -293,12 +351,14 @@ export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({ card, 
     model: `consulta sobre ${card.category}`,
   });
 
+  const titleId = 'ivox-discover-modal-title';
+
   return (
-    <ModalShell onClose={onClose} maxWidthClass="max-w-[660px]">
+    <ModalShell onClose={onClose} maxWidthClass="max-w-[660px]" titleId={titleId}>
       <span className="text-[12px] font-semibold tracking-[0.14em] text-[#A855F7] uppercase">
         {card.category}
       </span>
-      <h3 className="mt-2 pr-8 font-display text-[28px] font-bold leading-tight tracking-[-0.03em] sm:text-[34px]">
+      <h3 id={titleId} className="mt-2 pr-8 font-display text-[28px] font-bold leading-tight tracking-[-0.03em] sm:text-[34px]">
         {card.modalTitle}
       </h3>
       <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
@@ -333,7 +393,7 @@ export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({ card, 
         <a
           href={quoteHref}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#A855F7] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#9333EA]"
         >
           <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
@@ -378,13 +438,15 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
     });
   };
 
+  const titleId = 'ivox-compare-modal-title';
+
   return (
-    <ModalShell onClose={onClose} maxWidthClass="max-w-[960px]">
+    <ModalShell onClose={onClose} maxWidthClass="max-w-[960px]" titleId={titleId}>
       <div className="pr-11">
         <span className="text-[11px] font-semibold tracking-[0.14em] text-[#A855F7] uppercase">
           Comparador IVOX PHONE · Series 13 a 18 Pro Max
         </span>
-        <h3 className="mt-1.5 font-display text-[26px] font-bold leading-tight tracking-[-0.03em] sm:text-[34px]">
+        <h3 id={titleId} className="mt-1.5 font-display text-[26px] font-bold leading-tight tracking-[-0.03em] sm:text-[34px]">
           Compara los modelos de iPhone.
         </h3>
         <p className="mt-1 text-[14px] sm:text-[14.5px]" style={{ color: 'var(--ink-secondary)' }}>
@@ -449,7 +511,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
               </div>
 
               <div className="mt-4 text-center">
-                <p className="font-display text-[19px] font-bold">
+                <p className="font-display text-[19px] font-bold tabular-nums">
                   {m.pricePrefix ? `${m.pricePrefix} ` : ''}
                   {m.priceLabel}
                 </p>
@@ -491,7 +553,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
               <a
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-pixel-handled="true"
                 onClick={() =>
                   trackQuoteLead({
@@ -531,14 +593,50 @@ interface QuoteModalProps {
   onClose: () => void;
 }
 
+const resolveInitialVariantId = (model: IphoneModel, ctx: QuoteContext): string => {
+  const normCond = ctx.condition?.toLowerCase() ?? '';
+  const matchesCond = (condition: string) => {
+    const c = condition.toLowerCase();
+    return c === normCond || (normCond.includes('sellado') && c === 'sellado');
+  };
+
+  if (ctx.price) {
+    const byPrice = model.variants.find((v) => v.price === ctx.price);
+    if (byPrice) return byPrice.id;
+  }
+  if (ctx.storage && ctx.condition && ctx.sim) {
+    const byAll = model.variants.find(
+      (v) => v.storage === ctx.storage && matchesCond(v.condition) && v.sim === ctx.sim
+    );
+    if (byAll) return byAll.id;
+  }
+  if (ctx.storage && ctx.condition) {
+    const byBoth = model.variants.find(
+      (v) => v.storage === ctx.storage && matchesCond(v.condition)
+    );
+    if (byBoth) return byBoth.id;
+  }
+  if (ctx.storage) {
+    const byStorage = model.variants.find((v) => v.storage === ctx.storage);
+    if (byStorage) return byStorage.id;
+  }
+  if (ctx.condition) {
+    const byCond = model.variants.find((v) => matchesCond(v.condition));
+    if (byCond) return byCond.id;
+  }
+  return model.variants[0].id;
+};
+
 export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose }) => {
-  const [selectedModelId, setSelectedModelId] = useState(
-    IPHONE_MODELS.find((m) => m.name === initialContext.model)?.id ?? IPHONE_MODELS[0].id
-  );
+  const initialModel =
+    IPHONE_MODELS.find((m) => m.name === initialContext.model) ?? IPHONE_MODELS[0];
+  const [selectedModelId, setSelectedModelId] = useState(initialModel.id);
   const modelObj =
     IPHONE_MODELS.find((m) => m.id === selectedModelId) ?? IPHONE_MODELS[0];
 
-  const [selectedVariantId, setSelectedVariantId] = useState(modelObj.variants[0].id);
+  const [selectedVariantId, setSelectedVariantId] = useState(() =>
+    resolveInitialVariantId(initialModel, initialContext)
+  );
   const variantObj =
     modelObj.variants.find((v) => v.id === selectedVariantId) ?? modelObj.variants[0];
 
@@ -579,14 +677,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
     }
   };
 
+  const titleId = 'ivox-quote-modal-title';
+
   return (
-    <ModalShell onClose={onClose} maxWidthClass="max-w-[580px]">
+    <ModalShell onClose={onClose} maxWidthClass="max-w-[580px]" titleId={titleId}>
       <div className="pr-11">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366]/12 px-3 py-1 text-[11px] font-semibold text-[#1EBE5B]">
           <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
           WhatsApp Oficial · {BRAND_CONFIG.productionFields.whatsappDisplay}
         </span>
-        <h3 className="mt-2.5 font-display text-[25px] font-bold leading-tight tracking-[-0.03em] sm:text-[30px]">
+        <h3 id={titleId} className="mt-2.5 font-display text-[25px] font-bold leading-tight tracking-[-0.03em] sm:text-[30px]">
           Cotiza tu próximo iPhone.
         </h3>
         <p className="mt-1.5 text-[14px]" style={{ color: 'var(--ink-secondary)' }}>
@@ -684,7 +784,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ initialContext, onClose 
         <a
           href={whatsappUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           data-pixel-handled="true"
           onClick={() =>
             trackQuoteLead({

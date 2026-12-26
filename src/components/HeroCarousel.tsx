@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ArrowUpRight, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { buildWhatsappUrl } from '../data/brandConfig';
 import { HERO_SLIDES, HeroSlide } from '../data/catalog';
 import { GoogleMapsIcon, WhatsAppIcon } from './BrandIcons';
@@ -11,6 +11,7 @@ interface HeroCarouselProps {
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isPausedByHover, setIsPausedByHover] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const nextSlide = useCallback(() => {
@@ -36,11 +37,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
     }
   };
 
+  const handleTablistKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevSlide();
+    }
+  };
+
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying || isPausedByHover) return;
     const timer = window.setInterval(nextSlide, 6500);
     return () => window.clearInterval(timer);
-  }, [isPlaying, nextSlide]);
+  }, [isPlaying, isPausedByHover, nextSlide]);
 
   const currentSlide: HeroSlide = HERO_SLIDES[activeIndex];
   const isStoreSlide = currentSlide.id === 'slide-ivox-store';
@@ -65,9 +76,17 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
     <section
       aria-label="Galería principal IVOX PHONE"
       className="mx-auto max-w-[1360px] px-4 pb-16 sm:px-6 lg:px-8"
+      onMouseEnter={() => setIsPausedByHover(true)}
+      onMouseLeave={() => setIsPausedByHover(false)}
+      onFocusCapture={() => setIsPausedByHover(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsPausedByHover(false);
+        }
+      }}
     >
       <div
-        className="rounded-[32px] p-1.5 transition-colors duration-500"
+        className="group/hero rounded-[32px] p-1.5 transition-colors duration-500"
         style={{
           backgroundColor: 'var(--bg-band)',
           boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
@@ -105,8 +124,33 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                       'linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.28) 38%, rgba(0,0,0,0.06) 66%, rgba(0,0,0,0.58) 100%)',
                   }}
                 />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0) 100%)',
+                  }}
+                />
               </div>
             ))}
+
+            {/* Desktop Prev/Next subtle glass controls */}
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Slide anterior"
+              className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-black/70 focus-visible:opacity-100 group-hover/hero:opacity-100 md:flex"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.8} />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Siguiente slide"
+              className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-black/70 focus-visible:opacity-100 group-hover/hero:opacity-100 md:flex"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.8} />
+            </button>
 
             <div className="relative z-10 flex flex-col justify-between gap-5 px-5 pt-7 sm:gap-6 sm:px-12 sm:pt-11 md:flex-row md:items-start lg:px-14 lg:pt-12">
               <div className="max-w-[600px]">
@@ -138,7 +182,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                   <a
                     href={whatsappHref}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="group inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] py-1.5 pl-3.5 pr-1.5 text-[13.5px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#0077ED] active:scale-[0.98] sm:gap-2.5 sm:py-2 sm:pl-4 sm:pr-2 sm:text-[14px]"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
@@ -192,6 +236,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
         <div
           role="tablist"
           aria-label="Seleccionar destaque principal"
+          onKeyDown={handleTablistKeyDown}
           className="flex items-center gap-1 rounded-full px-3 py-1"
           style={{ backgroundColor: 'var(--bg-pill)' }}
         >
@@ -205,7 +250,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                 aria-selected={active}
                 aria-label={slide.tabLabel}
                 onClick={() => setActiveIndex(idx)}
-                className="flex cursor-pointer items-center justify-center px-1 py-2.5 focus:outline-none"
+                className="flex cursor-pointer items-center justify-center px-1 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] rounded-full"
               >
                 <span
                   className={`relative block h-2 overflow-hidden rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
@@ -216,6 +261,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onInspectModel }) =>
                   {active && isPlaying && (
                     <span
                       key={`${activeIndex}-play`}
+                      style={{ animationPlayState: isPausedByHover ? 'paused' : 'running' }}
                       className="hero-progress-bar absolute inset-0 rounded-full bg-[#A855F7]"
                     />
                   )}

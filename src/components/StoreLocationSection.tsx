@@ -84,7 +84,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
           <a
             href={BRAND_CONFIG.location.googleMapsUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 text-[15px] font-semibold text-[#0071E3] hover:underline"
           >
             <GoogleMapsIcon className="h-4 w-4 shrink-0" />
@@ -130,6 +130,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                     src={BRAND_CONFIG.location.googleMapsEmbedUrl}
                     title="Ubicación de IVOX PHONE en Jr. Mariscal Luzuriaga 355, Jesús María, Lima"
                     className="h-full w-full border-0"
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -212,7 +213,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                     <a
                       href={visitWhatsappUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="font-semibold hover:text-[#25D366] hover:underline"
                     >
                       WhatsApp: {BRAND_CONFIG.productionFields.whatsappDisplay}
@@ -233,7 +234,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   <a
                     href={BRAND_CONFIG.social.tiktokUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
                     style={{
                       backgroundColor: 'var(--bg-band)',
@@ -248,7 +249,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                   <a
                     href={BRAND_CONFIG.social.instagramUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-opacity hover:opacity-80"
                     style={{
                       backgroundColor: 'var(--bg-band)',
@@ -268,7 +269,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                 <a
                   href={visitWhatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group flex flex-1 cursor-pointer items-center justify-between rounded-full bg-[#15803D] py-2.5 pl-4 pr-2.5 text-[14px] font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[#166534] active:scale-[0.98]"
                 >
                   <span className="inline-flex items-center gap-2">
@@ -282,7 +283,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
                 <a
                   href={BRAND_CONFIG.location.googleMapsUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-opacity hover:opacity-85"
                   style={{
                     backgroundColor: 'var(--bg-band)',

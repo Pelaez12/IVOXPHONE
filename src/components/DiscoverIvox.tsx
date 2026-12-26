@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { DISCOVER_CARDS, DiscoverCard } from '../data/catalog';
 import { useReveal } from '../hooks/useReveal';
@@ -10,6 +10,26 @@ interface DiscoverIvoxProps {
 export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const { ref: sectionRef, visible } = useReveal<HTMLElement>(0.08);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const updateScrollBounds = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanScrollPrev(el.scrollLeft > 4);
+    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollBounds();
+    const el = scrollerRef.current;
+    window.addEventListener('resize', updateScrollBounds);
+    if (el) el.addEventListener('scroll', updateScrollBounds, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updateScrollBounds);
+      if (el) el.removeEventListener('scroll', updateScrollBounds);
+    };
+  }, [updateScrollBounds]);
 
   const scrollByCards = (direction: -1 | 1) => {
     scrollerRef.current?.scrollBy({ left: direction * 396, behavior: 'smooth' });
@@ -65,7 +85,7 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
                   }
                 }}
                 aria-label={`Más información sobre ${card.category}`}
-                className="group relative flex h-[540px] w-[308px] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-[28px] transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 sm:h-[620px] sm:w-[372px]"
+                className="group relative flex h-[540px] w-[308px] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-[28px] transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 sm:h-[620px] sm:w-[372px]"
                 style={{
                   backgroundColor: isLight ? '#F5F5F7' : '#0B0B0F',
                   boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
@@ -175,9 +195,10 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
           <div className="flex items-center gap-2.5 sm:order-2">
             <button
               type="button"
+              disabled={!canScrollPrev}
               onClick={() => scrollByCards(-1)}
               aria-label="Tarjeta anterior de Descubre IVOX"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-30 sm:h-9 sm:w-9"
               style={{
                 backgroundColor: 'var(--bg-pill)',
                 color: 'var(--ink-primary)',
@@ -187,9 +208,10 @@ export const DiscoverIvox: React.FC<DiscoverIvoxProps> = ({ onSelectCard }) => {
             </button>
             <button
               type="button"
+              disabled={!canScrollNext}
               onClick={() => scrollByCards(1)}
               aria-label="Siguiente tarjeta de Descubre IVOX"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 sm:h-9 sm:w-9"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-30 sm:h-9 sm:w-9"
               style={{
                 backgroundColor: 'var(--bg-pill)',
                 color: 'var(--ink-primary)',

@@ -11,12 +11,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Campañas', href: '#campanas' },
-  { label: 'Familia iPhone', href: '#familia' },
-  { label: 'Por qué IVOX', href: '#descubre' },
-  { label: 'Regalos', href: '#accesorios' },
-  { label: 'Compra segura', href: '#paso-a-paso' },
-  { label: 'Galería Center', href: '#ubicacion' },
+  { label: 'Campañas', href: '#campanas', id: 'campanas' },
+  { label: 'Familia iPhone', href: '#familia', id: 'familia' },
+  { label: 'Por qué IVOX', href: '#descubre', id: 'descubre' },
+  { label: 'Regalos', href: '#accesorios', id: 'accesorios' },
+  { label: 'Compra segura', href: '#paso-a-paso', id: 'paso-a-paso' },
+  { label: 'Galería Center', href: '#ubicacion', id: 'ubicacion' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -26,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCompare,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -33,6 +34,50 @@ export const Navbar: React.FC<NavbarProps> = ({
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
+
+  // Close drawer on Escape and if viewport widens past mobile breakpoint
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+      }
+    };
+    const mql = window.matchMedia('(min-width: 768px)');
+    const onResize = (e: MediaQueryListEvent) => {
+      if (e.matches) setMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    mql.addEventListener('change', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      mql.removeEventListener('change', onResize);
+    };
+  }, [menuOpen]);
+
+  // Track active section in viewport for desktop nav indicator
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const elements = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visibleEntries[0]?.target.id) {
+          setActiveSection(visibleEntries[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -43,6 +88,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           borderBottom: '1px solid var(--border-hairline)',
         }}
       >
+        <a
+          href="#familia"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:rounded-full focus:bg-[#A855F7] focus:px-4 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-white focus:outline-none"
+        >
+          Saltar al catálogo
+        </a>
+
         <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#inicio"
@@ -54,20 +106,33 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <nav className="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-[12.5px] font-medium tracking-[-0.01em] transition-opacity duration-300 hover:opacity-100"
-                style={{ color: 'var(--ink-primary)', opacity: 0.78 }}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'true' : undefined}
+                  className="relative py-1 text-[12.5px] font-medium tracking-[-0.01em] transition-all duration-300 hover:opacity-100"
+                  style={{
+                    color: isActive ? '#A855F7' : 'var(--ink-primary)',
+                    opacity: isActive ? 1 : 0.78,
+                  }}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 mx-auto h-[2px] w-4 rounded-full bg-[#A855F7]"
+                    />
+                  )}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={onOpenCompare}
-              className="cursor-pointer text-[12.5px] font-medium tracking-[-0.01em] transition-opacity duration-300 hover:opacity-100"
+              className="cursor-pointer py-1 text-[12.5px] font-medium tracking-[-0.01em] transition-opacity duration-300 hover:opacity-100"
               style={{ color: 'var(--ink-primary)', opacity: 0.78 }}
             >
               Comparar
@@ -154,8 +219,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Full-Screen Staggered Glass Mobile Drawer */}
       <div
+        aria-hidden={!menuOpen}
         className={`fixed inset-0 z-50 flex flex-col justify-between px-6 pb-10 pt-20 backdrop-blur-3xl transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:hidden ${
-          menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+          menuOpen ? 'pointer-events-auto visible opacity-100' : 'pointer-events-none invisible opacity-0'
         }`}
         style={{
           backgroundColor: isDark ? 'rgba(0,0,0,0.92)' : 'rgba(255,255,255,0.94)',
@@ -165,17 +231,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           type="button"
           onClick={() => setMenuOpen(false)}
           aria-label="Cerrar menú"
-          className="absolute right-4 top-3 flex h-9 w-9 items-center justify-center rounded-full"
+          tabIndex={menuOpen ? 0 : -1}
+          className="absolute right-4 top-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
           style={{ backgroundColor: 'var(--bg-pill)', color: 'var(--ink-primary)' }}
         >
           ✕
         </button>
 
-        <nav className="flex flex-col gap-5">
+        <nav className="flex flex-col gap-5" aria-label="Menú móvil">
           {NAV_LINKS.map((item, idx) => (
             <a
               key={item.href}
               href={item.href}
+              tabIndex={menuOpen ? 0 : -1}
               onClick={() => setMenuOpen(false)}
               style={{
                 color: 'var(--ink-primary)',
@@ -190,6 +258,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
           <button
             type="button"
+            tabIndex={menuOpen ? 0 : -1}
             onClick={() => {
               setMenuOpen(false);
               onOpenCompare();
@@ -209,11 +278,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="space-y-4">
           <button
             type="button"
+            tabIndex={menuOpen ? 0 : -1}
             onClick={() => {
               setMenuOpen(false);
               onOpenQuote();
             }}
-            className="flex w-full items-center justify-between rounded-full bg-[#15803D] py-3 pl-5 pr-3 text-base font-semibold text-white"
+            className="flex w-full cursor-pointer items-center justify-between rounded-full bg-[#15803D] py-3 pl-5 pr-3 text-base font-semibold text-white"
           >
             <span className="inline-flex items-center gap-2">
               <WhatsAppIcon className="h-5 w-5 shrink-0" monochrome />

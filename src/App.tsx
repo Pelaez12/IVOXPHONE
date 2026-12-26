@@ -38,7 +38,13 @@ import {
 } from './data/catalog';
 
 export const App: React.FC = () => {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('ivox_theme_v1') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [replayKey, setReplayKey] = useState(0);
   const [conditionFilter, setConditionFilter] = useState<ConditionFilter>('Todos');
   const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('Todas');
@@ -55,6 +61,11 @@ export const App: React.FC = () => {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem('ivox_theme_v1', isDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage restrictions
     }
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
@@ -226,7 +237,7 @@ export const App: React.FC = () => {
           <a
             href={buildWhatsappUrl({ model: 'consulta desde celular' })}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="Cotizar por WhatsApp"
             className="fixed right-4 bottom-5 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#15803D] text-white shadow-[0_10px_28px_rgba(21,128,61,0.42)] ring-2 ring-white/80 transition-transform duration-300 active:scale-95 md:hidden"
           >

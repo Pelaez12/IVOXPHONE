@@ -92,11 +92,20 @@
   transform: translateY(0);
 }
 
+/* Hide native browser clear icon on search inputs (we render our own accessible X button) */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
 /* Modal & sheet entrance */
 @keyframes appleModalIn {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.98);
+    transform: translateY(18px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -105,7 +114,7 @@
 }
 
 .animate-apple-modal {
-  animation: appleModalIn 420ms var(--ease-apple) forwards;
+  animation: appleModalIn 240ms var(--ease-apple);
 }
 
 /* Subtle hero progress pill animation */

@@ -82,7 +82,7 @@ export const SafePurchaseAccordion: React.FC = () => {
                             <a
                               href={step.ctaHref}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0071E3] hover:underline"
                             >
                               <GoogleMapsIcon className="h-4 w-4 shrink-0" />

@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={BRAND_CONFIG.social.tiktokUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={BRAND_CONFIG.social.instagramUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={buildWhatsappUrl({ model: 'consulta general desde el catálogo' })}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#25D366]"
                     style={{ color: 'var(--ink-primary)' }}
                   >
@@ -149,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={BRAND_CONFIG.location.googleMapsUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#A855F7]"
                     style={{ color: 'var(--ink-primary)' }}
                   >

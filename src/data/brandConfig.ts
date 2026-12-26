@@ -76,6 +76,17 @@ export interface WhatsappQuoteParams {
   campaignRef?: string;
 }
 
+const MAX_QUOTE_MESSAGE_LENGTH = 500;
+
+function sanitizeQuoteField(value: string | undefined, maxLen: number): string {
+  if (!value) return '';
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
 function readSessionCampaignRef(): string | undefined {
   if (typeof window === 'undefined') return undefined;
   try {
@@ -89,23 +100,30 @@ function readSessionCampaignRef(): string | undefined {
 }
 
 export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
+  const model = sanitizeQuoteField(params.model, 80);
+  const condition = sanitizeQuoteField(params.condition, 40);
+  const storage = sanitizeQuoteField(params.storage, 30);
+  const sim = sanitizeQuoteField(params.sim, 30);
+  const finish = sanitizeQuoteField(params.finish, 40);
+  const price = sanitizeQuoteField(params.price, 30);
+
   const parts = ['Hola IVOX PHONE 👋,'];
-  if (params.model) {
-    parts.push(`estoy interesado en el *${params.model}*`);
+  if (model) {
+    parts.push(`estoy interesado en el *${model}*`);
   } else {
     parts.push('estoy interesado en cotizar un iPhone');
   }
 
-  const isSkip = (val?: string) =>
+  const isSkip = (val: string) =>
     !val || val === 'Por confirmar' || val === 'No especificado' || val === 'Todos los colores';
-  const isPriceInquiry = !params.price || params.price === 'Consultar precio';
+  const isPriceInquiry = !price || price === 'Consultar precio';
 
   const details: string[] = [];
-  if (!isSkip(params.condition)) details.push(`Condición: ${params.condition}`);
-  if (!isSkip(params.storage)) details.push(`Capacidad: ${params.storage}`);
-  if (!isSkip(params.sim)) details.push(`SIM: ${params.sim}`);
-  if (!isSkip(params.finish)) details.push(`Color: ${params.finish}`);
-  if (!isPriceInquiry) details.push(`Precio catálogo: ${params.price}`);
+  if (!isSkip(condition)) details.push(`Condición: ${condition}`);
+  if (!isSkip(storage)) details.push(`Capacidad: ${storage}`);
+  if (!isSkip(sim)) details.push(`SIM: ${sim}`);
+  if (!isSkip(finish)) details.push(`Color: ${finish}`);
+  if (!isPriceInquiry) details.push(`Precio catálogo: ${price}`);
 
   if (details.length > 0) {
     parts.push(`(${details.join(' · ')})`);
@@ -117,14 +135,16 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
     parts.push('¿Tienen stock disponible para recojo en Galería Center (Stand 125), Jesús María?');
   }
 
-  const ref = params.campaignRef || readSessionCampaignRef();
+  const ref = sanitizeQuoteField(params.campaignRef || readSessionCampaignRef(), 80);
   if (ref) {
     parts.push(`[Campaña: ${ref}]`);
   }
-  return parts.join(' ');
+  return parts.join(' ').slice(0, MAX_QUOTE_MESSAGE_LENGTH);
 }
 
 export function buildWhatsappUrl(params: WhatsappQuoteParams): string {
+  const rawPhone = BRAND_CONFIG.productionFields.whatsappE164;
+  const safePhone = /^\d{8,15}$/.test(rawPhone) ? rawPhone : '51936148252';
   const message = buildWhatsappQuoteMessage(params);
-  return `https://wa.me/${BRAND_CONFIG.productionFields.whatsappE164}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${safePhone}?text=${encodeURIComponent(message)}`;
 }
