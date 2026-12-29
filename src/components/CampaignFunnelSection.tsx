@@ -25,7 +25,7 @@ interface UpcomingCampaign {
   highlights: string[];
   ctaLabel: string;
   campaignRef: string;
-  whatsappModel: string;
+  whatsappIntent: string;
 }
 
 const UPCOMING_CAMPAIGNS: UpcomingCampaign[] = [
@@ -33,43 +33,43 @@ const UPCOMING_CAMPAIGNS: UpcomingCampaign[] = [
     id: 'proxima_campana_enero',
     eyebrow: 'PRÓXIMA · ENERO 2027',
     headline: 'PRÓXIMA CAMPAÑA ENERO',
-    subtitle: 'Verano & Renovación 2027',
+    subtitle: 'Verano y Renovación 2027',
     highlights: [
       'Reserva con 50% y saldo al probar en tienda',
       'Migración asistida de tus datos en vivo',
       '12 pruebas presenciales + Pack de Regalo IVOX',
     ],
-    ctaLabel: 'Separar cupo Enero por WhatsApp',
-    campaignRef: 'PROXIMA CAMPAÑA ENERO',
-    whatsappModel: 'separar cupo Próxima Campaña Enero',
+    ctaLabel: 'Separar cupo de enero',
+    campaignRef: 'PRÓXIMA CAMPAÑA ENERO',
+    whatsappIntent: 'en separar mi cupo para la Próxima Campaña de Enero',
   },
   {
     id: 'proxima_campana_febrero',
     eyebrow: 'PRÓXIMA · FEBRERO 2027',
     headline: 'PRÓXIMA CAMPAÑA FEBRERO',
-    subtitle: 'San Valentín & Regalo Listo',
+    subtitle: 'San Valentín y Regalo Listo',
     highlights: [
       'Presentación en bolsa negra mate oficial IVOX',
       'Colores destacados en Sellados y Open Box',
-      'Garantía directa en Galería Center Stand 125',
+      'Garantía directa en Galería Center (Stand 125)',
     ],
-    ctaLabel: 'Pre-reservar Febrero por WhatsApp',
-    campaignRef: 'PROXIMA CAMPAÑA FEBRERO',
-    whatsappModel: 'pre-reserva Próxima Campaña Febrero',
+    ctaLabel: 'Reservar cupo de febrero',
+    campaignRef: 'PRÓXIMA CAMPAÑA FEBRERO',
+    whatsappIntent: 'en reservar mi cupo para la Próxima Campaña de Febrero',
   },
   {
     id: 'proxima_campana_marzo',
     eyebrow: 'PRÓXIMA · MARZO 2027',
     headline: 'PRÓXIMA CAMPAÑA MARZO',
-    subtitle: 'Regreso a Clases & Productividad',
+    subtitle: 'Regreso a Clases y Productividad',
     highlights: [
       'Equipos 100% originales con batería verificada',
       'Registro en lista blanca OSIPTEL garantizado',
       'Soporte presencial en Jesús María, Lima',
     ],
-    ctaLabel: 'Consultar campaña Marzo',
-    campaignRef: 'PROXIMA CAMPAÑA MARZO',
-    whatsappModel: 'consulta Próxima Campaña Marzo',
+    ctaLabel: 'Consultar campaña de marzo',
+    campaignRef: 'PRÓXIMA CAMPAÑA MARZO',
+    whatsappIntent: 'en consultar sobre la Próxima Campaña de Marzo',
   },
 ];
 
@@ -81,17 +81,16 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
   };
 
   const activeWhatsappHref = buildWhatsappUrl({
-    model: 'cotizar iPhone de Campaña Activa Diciembre',
+    customIntent: 'en la Campaña Activa de Diciembre (Navidad y Año Nuevo IVOX)',
     campaignRef: 'CAMPAÑA ACTIVA DICIEMBRE',
   });
 
   return (
     <section
       id="campanas"
-      className="w-full py-16 sm:py-22"
+      className="w-full py-20 sm:py-24 transition-colors duration-500"
       style={{
-        backgroundColor: 'var(--bg-band)',
-        borderTop: '1px solid var(--border-hairline)',
+        backgroundColor: 'var(--bg-page)',
         borderBottom: '1px solid var(--border-hairline)',
       }}
     >
@@ -115,7 +114,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               className="max-w-[380px] text-[13.5px] leading-relaxed"
               style={{ color: 'var(--ink-secondary)' }}
             >
-              Sin pagos a desconocidos ni precios ocultos. Todo el stock real en soles y retiro inmediato en Jesús María.
+              Sin estafas ni precios ocultos. Reserva segura con 50% en soles y entrega presencial en Jesús María.
             </p>
           </div>
 
@@ -125,7 +124,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               onClick={() => scrollTo('familia')}
               className="group flex cursor-pointer items-center justify-between rounded-[22px] p-5 text-left transition-all duration-300 hover:-translate-y-0.5"
               style={{
-                backgroundColor: 'var(--bg-card-elevated)',
+                backgroundColor: 'var(--bg-card)',
                 boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
               }}
             >
@@ -151,10 +150,10 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
 
             <button
               type="button"
-              onClick={() => onOpenQuote({ model: 'consulta embudo web' })}
+              onClick={() => onOpenQuote({})}
               className="group flex cursor-pointer items-center justify-between rounded-[22px] p-5 text-left transition-all duration-300 hover:-translate-y-0.5"
               style={{
-                backgroundColor: 'var(--bg-card-elevated)',
+                backgroundColor: 'var(--bg-card)',
                 boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
               }}
             >
@@ -180,7 +179,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               onClick={() => scrollTo('ubicacion')}
               className="group flex cursor-pointer items-center justify-between rounded-[22px] p-5 text-left transition-all duration-300 hover:-translate-y-0.5"
               style={{
-                backgroundColor: 'var(--bg-card-elevated)',
+                backgroundColor: 'var(--bg-card)',
                 boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
               }}
             >
@@ -206,50 +205,71 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
           </div>
         </div>
 
-        {/* Active Featured Campaign */}
+        {/* Active Featured Campaign (Nano Banana Editorial Artwork) */}
         <div
-          className="relative overflow-hidden rounded-[28px] p-6 sm:p-10"
+          className="relative overflow-hidden rounded-[28px] bg-[#05030A] p-6 ring-1 ring-white/12 sm:p-10 lg:min-h-[390px] lg:p-12"
           style={{
-            background:
-              'linear-gradient(135deg, #000000 0%, #120820 58%, #2E1065 100%)',
-            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.22)',
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.28)',
           }}
         >
-          <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#A855F7]/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E9D5FF] ring-1 ring-[#A855F7]/40">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
-                Campaña activa · Diciembre 2026
+          <img
+            src="/images/studio/campaign-navidad-ivox.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-[76%_center] sm:w-auto sm:max-w-none sm:object-contain sm:object-right"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(96deg, rgba(5,3,10,1) 0%, rgba(5,3,10,0.96) 44%, rgba(10,5,20,0.52) 66%, rgba(12,6,22,0.08) 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 sm:hidden"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(5,3,10,0.88) 0%, rgba(10,5,20,0.78) 60%, rgba(10,5,20,0.90) 100%)',
+            }}
+          />
+
+          <div className="relative z-10 flex max-w-[630px] flex-col justify-center">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#A855F7]/22 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E9D5FF] ring-1 ring-[#A855F7]/45">
+              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+              Campaña activa · Diciembre 2026
+            </span>
+            <h3 className="mt-4 font-display text-[32px] font-extrabold leading-[1.03] tracking-[-0.035em] text-white sm:text-[46px] lg:text-[48px]">
+              NAVIDAD Y AÑO NUEVO IVOX
+            </h3>
+            <p className="mt-3 max-w-[560px] text-[15px] leading-relaxed text-white/85 sm:text-[16.5px]">
+              iPhones 100% originales Sellados y Open Box desde{' '}
+              <strong className="text-white tabular-nums">S/&nbsp;1,450</strong>, registrados en lista blanca OSIPTEL y con{' '}
+              <strong className="text-white">Pack de Regalo IVOX</strong> incluido. Entrega inmediata en Galería Center (Stand 125), Jesús María.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[12.5px] text-white/88">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-[#C084FC]" />
+                Lista Blanca OSIPTEL
               </span>
-              <h3 className="mt-4 font-display text-[32px] font-extrabold leading-[1.03] tracking-[-0.035em] text-white sm:text-[48px]">
-                NAVIDAD &amp; AÑO NUEVO IVOX
-              </h3>
-              <p className="mt-3 max-w-[620px] text-[15px] leading-relaxed text-white/80 sm:text-[16.5px]">
-                iPhones 100% originales Sellados y Open Box desde{' '}
-                <strong className="text-white">S/ 1,450</strong>, registrados en lista blanca OSIPTEL y con{' '}
-                <strong className="text-white">Pack de Regalo IVOX</strong> incluido. Entrega inmediata en Galería Center (Stand 125), Jesús María.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3 text-[12.5px] text-white/85">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#A855F7]" />
-                  Lista Blanca OSIPTEL
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#A855F7]" />
-                  12 pruebas en vivo
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#A855F7]" />
-                  Reserva con 50%
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
+                12 pruebas en vivo
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
+                Reserva con 50%
+              </span>
             </div>
 
-            <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => scrollTo('familia')}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[14px] font-bold text-black transition-transform hover:scale-[1.02] active:scale-[0.98] lg:w-auto"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-[14px] font-bold text-black transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
               >
                 <span>Ver catálogo ahora</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -265,7 +285,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
                     'Campaña Activa Diciembre'
                   )
                 }
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#A855F7] px-6 py-3.5 text-[14px] font-bold text-white transition-colors hover:bg-[#9333EA] lg:w-auto"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#A855F7] px-6 py-3.5 text-[14px] font-bold text-white transition-colors hover:bg-[#9333EA] sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0" monochrome />
                 <span>Cotizar por WhatsApp</span>
@@ -279,7 +299,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {UPCOMING_CAMPAIGNS.map((campaign) => {
             const href = buildWhatsappUrl({
-              model: campaign.whatsappModel,
+              customIntent: campaign.whatsappIntent,
               campaignRef: campaign.campaignRef,
             });
             return (
@@ -287,7 +307,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
                 key={campaign.id}
                 className="flex flex-col justify-between rounded-[26px] p-6 transition-all duration-300 hover:-translate-y-0.5 sm:p-7"
                 style={{
-                  backgroundColor: 'var(--bg-card-elevated)',
+                  backgroundColor: 'var(--bg-card)',
                   boxShadow: 'inset 0 0 0 1px var(--border-hairline)',
                 }}
               >

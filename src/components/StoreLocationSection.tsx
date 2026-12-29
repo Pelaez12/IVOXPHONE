@@ -30,7 +30,7 @@ const MAP_TABS: MapTab[] = [
     label: 'Ruta',
     kind: 'image',
     image: '/images/maps/mapa_ruta_desde_metro_garzon.png',
-    alt: 'Mapa de ruta peatonal desde Metro Garzón hasta Galería Center',
+    alt: 'Mapa de ruta peatonal desde Metro de Garzón hasta Galería Center',
   },
   {
     id: 'pin',
@@ -54,7 +54,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
   const currentMap = MAP_TABS[activeTab];
 
   const visitWhatsappUrl = buildWhatsappUrl({
-    model: 'visita a tienda en Galería Center (Stand 125)',
+    customIntent: 'en coordinar una visita a tienda en Galería Center (Stand 125)',
   });
 
   return (
@@ -85,7 +85,7 @@ export const StoreLocationSection: React.FC<StoreLocationSectionProps> = ({ onOp
             href={BRAND_CONFIG.location.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[15px] font-semibold text-[#0071E3] hover:underline"
+            className="group inline-flex items-center gap-2 text-[15px] font-semibold text-[#0071E3] hover:underline dark:text-[#2997FF]"
           >
             <GoogleMapsIcon className="h-4 w-4 shrink-0" />
             <span>Abrir ruta en Google Maps</span>

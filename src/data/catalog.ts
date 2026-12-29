@@ -178,7 +178,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     tabLabel: 'iPhone 18 Pro Max',
     modelName: 'iPhone 18 Pro Max',
     headline: 'El Pro va por más. Ya disponible en IVOX.',
-    badgeText: 'Nuevo Sellado · eSIM · Lista Blanca OSIPTEL · S/\u00A05,900',
+    badgeText: 'Nuevo Sellado · eSIM · Lista Blanca OSIPTEL · Desde S/\u00A05,900',
     primaryCta: 'Cotizar aquí',
     secondaryCta: 'Ver precios',
     image: '/images/studio/catalog/hero-18-pro-borgona.jpg',
@@ -962,7 +962,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
     bullets: [
       {
         title: 'Consulta oficial de IMEI en vivo',
-        desc: 'Ingresamos el IMEI real del equipo en los registros oficiales junto contigo en mostrador para confirmar que está limpio y apto para cualquier operador peruano.',
+        desc: 'Ingresamos el IMEI real del equipo en los registros oficiales contigo en mostrador para confirmar que está limpio y apto para cualquier operador peruano.',
       },
       {
         title: 'Número de serie oficial Apple',
@@ -983,7 +983,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
     theme: 'light',
     modalTitle: 'Transparencia total: Sellados de fábrica y Open Box grado A+',
     modalLead:
-      'Te explicamos con total honestidad la diferencia entre un equipo Sellado y un Open Box para que elijas exactamente lo que mejor calza con tu presupuesto.',
+      'Te explicamos con total honestidad la diferencia entre un equipo Sellado y un Open Box para que elijas exactamente lo que mejor se ajusta a tu presupuesto.',
     bullets: [
       {
         title: 'Equipos 100% Sellados',
@@ -1091,7 +1091,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
         desc: 'Confirmas disponibilidad por WhatsApp y ese mismo día vienes a probarlo y llevártelo.',
       },
       {
-        title: 'Asesoría post-venta real',
+        title: 'Asesoría posventa real',
         desc: 'Seguimos contigo después de la entrega para ayudarte a cuidar la salud de tu batería y sacarle el jugo a tu cámara.',
       },
     ],
@@ -1128,7 +1128,7 @@ export const SAFE_PURCHASE_STEPS: AccordionStep[] = [
     description:
       'Llegar es facilísimo desde cualquier punto de Lima: estamos caminando a solo 2 minutos de Metro de Garzón, en el cruce con Av. Arnaldo Márquez y muy cerca de la Parroquia San José de Jesús María.',
     caption: 'Ruta peatonal directa',
-    captionSub: '2 minutos caminando desde Metro Garzón',
+    captionSub: '2 minutos caminando desde Metro de Garzón',
     image: '/images/maps/mapa_ruta_desde_metro_garzon.png',
     layout: 'landscape-fill',
     ctaLabel: 'Ver ruta en Google Maps',

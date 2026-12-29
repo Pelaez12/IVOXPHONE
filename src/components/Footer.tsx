@@ -55,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCompare}
-                  className="cursor-pointer text-[14.5px] font-semibold text-[#0071E3] hover:underline"
+                  className="cursor-pointer text-[14.5px] font-semibold text-[#0071E3] hover:underline dark:text-[#2997FF]"
                 >
                   Comparar los modelos de iPhone →
                 </button>
@@ -67,6 +67,11 @@ export const Footer: React.FC<FooterProps> = ({
                 Compra segura en IVOX
               </h3>
               <ul className="mt-4 space-y-2.5 text-[14.5px] font-semibold">
+                <li>
+                  <a href="#campanas" className="transition-colors hover:text-[#A855F7]" style={{ color: 'var(--ink-primary)' }}>
+                    Campañas y promociones
+                  </a>
+                </li>
                 <li>
                   <a href="#descubre" className="transition-colors hover:text-[#A855F7]" style={{ color: 'var(--ink-primary)' }}>
                     Validación Lista Blanca OSIPTEL
@@ -135,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <a
-                    href={buildWhatsappUrl({ model: 'consulta general desde el catálogo' })}
+                    href={buildWhatsappUrl({ customIntent: 'en cotizar un iPhone del catálogo' })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#25D366]"

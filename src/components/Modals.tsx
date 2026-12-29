@@ -242,7 +242,7 @@ export const ModelSpecModal: React.FC<ModelSpecModalProps> = ({ model, onClose }
                         {v.condition === 'Sellado'
                           ? 'Nuevo Sellado'
                           : v.condition === 'Por confirmar'
-                          ? 'Sellado / Open Box'
+                          ? 'Condición por confirmar'
                           : v.condition}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ interface DiscoverDetailModalProps {
 
 export const DiscoverDetailModal: React.FC<DiscoverDetailModalProps> = ({ card, onClose }) => {
   const quoteHref = buildWhatsappUrl({
-    model: `consulta sobre ${card.category}`,
+    customIntent: `en recibir información sobre ${card.category}`,
   });
 
   const titleId = 'ivox-discover-modal-title';
@@ -423,7 +423,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({ onClose }) => {
   const [selectedIds, setSelectedIds] = useState<[string, string, string]>([
     IPHONE_MODELS[0].id, // 18 Pro Max
     IPHONE_MODELS[2].id, // 17 Pro Max
-    IPHONE_MODELS[5].id, // 14 Pro Max
+    IPHONE_MODELS[5].id, // 16 Pro Max
   ]);
 
   const selectedModels = selectedIds.map(

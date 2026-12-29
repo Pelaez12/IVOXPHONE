@@ -158,7 +158,11 @@ export const FamilyLineup: React.FC<FamilyLineupProps> = ({
   };
 
   const emptyWhatsappUrl = buildWhatsappUrl({
-    model: searchQuery.trim() || (seriesFilter !== 'Todas' ? seriesFilter : 'iPhone'),
+    customIntent: searchQuery.trim()
+      ? `en consultar disponibilidad de «${searchQuery.trim()}»`
+      : seriesFilter !== 'Todas'
+      ? `en consultar disponibilidad de la ${seriesFilter}`
+      : 'en cotizar un iPhone',
   });
 
   return (

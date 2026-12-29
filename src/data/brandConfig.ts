@@ -68,6 +68,7 @@ export const BRAND_CONFIG: BrandConfig = {
 
 export interface WhatsappQuoteParams {
   model?: string;
+  customIntent?: string;
   condition?: string;
   storage?: string;
   sim?: string;
@@ -100,6 +101,7 @@ function readSessionCampaignRef(): string | undefined {
 }
 
 export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
+  const customIntent = sanitizeQuoteField(params.customIntent, 140);
   const model = sanitizeQuoteField(params.model, 80);
   const condition = sanitizeQuoteField(params.condition, 40);
   const storage = sanitizeQuoteField(params.storage, 30);
@@ -108,7 +110,9 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
   const price = sanitizeQuoteField(params.price, 30);
 
   const parts = ['Hola IVOX PHONE 👋,'];
-  if (model) {
+  if (customIntent) {
+    parts.push(`estoy interesado ${customIntent}.`);
+  } else if (model) {
     parts.push(`estoy interesado en el *${model}*`);
   } else {
     parts.push('estoy interesado en cotizar un iPhone');
@@ -129,7 +133,9 @@ export function buildWhatsappQuoteMessage(params: WhatsappQuoteParams): string {
     parts.push(`(${details.join(' · ')})`);
   }
 
-  if (isPriceInquiry) {
+  if (customIntent && details.length === 0) {
+    parts.push('¿Me podrías brindar más información y disponibilidad en Galería Center (Stand 125), Jesús María?');
+  } else if (isPriceInquiry) {
     parts.push('¿Me podrías confirmar precio de hoy, capacidades y stock disponible en Galería Center (Stand 125), Jesús María?');
   } else {
     parts.push('¿Tienen stock disponible para recojo en Galería Center (Stand 125), Jesús María?');

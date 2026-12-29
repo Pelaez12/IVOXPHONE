@@ -178,8 +178,6 @@ export const App: React.FC = () => {
 
           <HeroCarousel onInspectModel={handleInspectModelById} />
 
-          <CampaignFunnelSection onOpenQuote={handleOpenQuote} />
-
           <FamilyLineup
             conditionFilter={conditionFilter}
             seriesFilter={seriesFilter}
@@ -189,6 +187,8 @@ export const App: React.FC = () => {
             onInspectModel={setActiveModelModal}
             onOpenCompare={() => setCompareOpen(true)}
           />
+
+          <CampaignFunnelSection onOpenQuote={handleOpenQuote} />
 
           <DiscoverIvox onSelectCard={setActiveDiscoverModal} />
 
@@ -235,7 +235,7 @@ export const App: React.FC = () => {
         {/* Quick one-thumb WhatsApp button on mobile viewports (hidden when any modal is open) */}
         {!activeModelModal && !activeDiscoverModal && !compareOpen && !quoteContext && (
           <a
-            href={buildWhatsappUrl({ model: 'consulta desde celular' })}
+            href={buildWhatsappUrl({ customIntent: 'en cotizar un iPhone desde la web' })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Cotizar por WhatsApp"

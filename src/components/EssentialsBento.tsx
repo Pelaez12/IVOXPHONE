@@ -9,8 +9,12 @@ interface EssentialsBentoProps {
 
 export const EssentialsBento: React.FC<EssentialsBentoProps> = () => {
   const { ref, visible } = useReveal<HTMLElement>(0.08);
-  const giftUrl = buildWhatsappUrl({ model: 'Pack de Regalo IVOX con compra de iPhone' });
-  const accessoriesUrl = buildWhatsappUrl({ model: 'AirPods y accesorios Apple' });
+  const giftUrl = buildWhatsappUrl({
+    customIntent: 'en conocer el Pack de Regalo IVOX incluido con la compra de un iPhone',
+  });
+  const accessoriesUrl = buildWhatsappUrl({
+    customIntent: 'en consultar stock de AirPods y accesorios Apple',
+  });
 
   return (
     <section id="accesorios" ref={ref} className="w-full py-24 sm:py-28">
