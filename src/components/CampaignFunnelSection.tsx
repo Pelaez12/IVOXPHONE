@@ -37,7 +37,7 @@ const UPCOMING_CAMPAIGNS: UpcomingCampaign[] = [
     highlights: [
       'Reserva con 50% y saldo al probar en tienda',
       'Migración asistida de tus datos en vivo',
-      '12 pruebas presenciales + Pack de Regalo IVOX',
+      'Revisión en mostrador + Pack de Regalo IVOX',
     ],
     ctaLabel: 'Separar cupo de enero',
     campaignRef: 'PRÓXIMA CAMPAÑA ENERO',
@@ -191,7 +191,7 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
                   className="mt-1 font-display text-[17px] font-bold"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  12 pruebas en Stand 125
+                  Recoge y prueba en Stand 125
                 </p>
                 <p className="mt-0.5 text-[12.5px]" style={{ color: 'var(--ink-secondary)' }}>
                   Galería Center, Jesús María · Lista Blanca OSIPTEL
@@ -254,10 +254,6 @@ export const CampaignFunnelSection: React.FC<CampaignFunnelSectionProps> = ({
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-[#C084FC]" />
                 Lista Blanca OSIPTEL
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
-                12 pruebas en vivo
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />

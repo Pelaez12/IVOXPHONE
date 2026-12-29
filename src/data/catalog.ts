@@ -838,7 +838,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
       camera: 'Doble cámara 12 MP con Photonic Engine',
       battery: 'Hasta 20 h de reproducción de video',
       connectivity: '5G libre · Lista Blanca OSIPTEL',
-      verification: 'Revisión de 12 puntos en mostrador IVOX',
+      verification: 'Revisión completa en mostrador IVOX',
     },
     includedGifts: ['Cubo de carga 20W', 'Cable Lightning', 'Mica de vidrio templado', 'Case protector'],
   },
@@ -994,7 +994,7 @@ export const DISCOVER_CARDS: DiscoverCard[] = [
         desc: 'Equipos originales de exhibición o caja abierta en estética impecable, revisados punto por punto (piezas originales, True Tone, Face ID, micrófonos y cámaras).',
       },
       {
-        title: 'Checklist de 12 pruebas en mostrador',
+        title: 'Revisión presencial en mostrador',
         desc: 'Tienes todo el tiempo que necesites para probar tu iPhone con tu propio chip antes de cancelar el saldo restante.',
       },
     ],
